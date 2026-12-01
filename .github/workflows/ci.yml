@@ -74,3 +74,21 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm build
+
+  dependency-spike:
+    name: Dependency spike (agent stack)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync with stack extra
+        run: uv sync --extra dev --extra stack
+
+      - name: Import smoke test
+        run: uv run python scripts/spike_smoke.py

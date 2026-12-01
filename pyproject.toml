@@ -37,6 +37,13 @@ dev = [
   "import-linter>=2.0,<3.0",
   "pre-commit>=4.0,<5.0",
 ]
+stack = [
+  "langchain>=0.3",
+  "langgraph>=0.2",
+  "crewai>=0.80",
+  "qdrant-client>=1.12",
+  "neo4j>=5.26",
+]
 
 [project.scripts]
 dualis = "dualis.cli:main"
