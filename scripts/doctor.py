@@ -21,12 +21,12 @@ RESET = "\033[0m"
 
 
 def _ok(name: str, detail: str = "") -> bool:
-    print(f"  {GREEN}OK{RESET}   {name}" + (f" — {detail}" if detail else ""))
+    print(f"  {GREEN}OK{RESET}   {name}" + (f" - {detail}" if detail else ""))
     return True
 
 
 def _fail(name: str, detail: str) -> bool:
-    print(f"  {RED}FAIL{RESET} {name} — {detail}")
+    print(f"  {RED}FAIL{RESET} {name} - {detail}")
     return False
 
 
@@ -43,8 +43,8 @@ def check_http(name: str, url: str, timeout: float = 3.0) -> bool:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
             body = resp.read().decode("utf-8", "replace")
             if resp.status == 200:
-                return _ok(name, f"{url} → {body[:80]}")
-            return _fail(name, f"{url} → HTTP {resp.status}")
+                return _ok(name, f"{url} -> {body[:80]}")
+            return _fail(name, f"{url} -> HTTP {resp.status}")
     except Exception as exc:
         return _fail(name, f"{url} unreachable ({exc})")
 

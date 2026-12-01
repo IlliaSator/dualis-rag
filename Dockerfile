@@ -12,12 +12,15 @@ WORKDIR /app
 # Install uv from the official image-pinned standalone build.
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /bin/
 
-# Install dependencies first for better layer caching.
-COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+# Install dependencies first for better layer caching. README is needed for
+# project metadata; --no-install-project defers the package build until src/ is
+# copied, so the dependency layer stays cacheable.
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
 
 # Application code.
 COPY src/ ./src/
+ENV PYTHONPATH=/app/src
 
 EXPOSE 8000
 
