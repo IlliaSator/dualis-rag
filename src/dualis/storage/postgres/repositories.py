@@ -156,7 +156,7 @@ class PostgresRepository:
                 error_json=run.error_json,
                 git_sha=run.git_sha,
                 config_hash=run.config_hash,
-                started_at=run.started_at,
+                started_at=run.started_at or datetime.now(UTC),
             )
             .on_conflict_do_nothing(index_elements=[IngestionRun.id])
         )

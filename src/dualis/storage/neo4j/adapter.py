@@ -123,6 +123,22 @@ class Neo4jAdapter:
                     run_id=run_id,
                     source_uri=metadata.source_uri,
                 )
+                for entity in entities:
+                    await tx.run(  # type: ignore[attr-defined]
+                        "MERGE (e:Entity {id: $id}) SET e.tenant_id=$tenant_id, "
+                        "e.canonical_id=$canonical_id, e.type=$type, e.name=$name, "
+                        "e.normalized_name=$normalized_name, e.aliases=$aliases, e.confidence=$confidence, "
+                        "e.active=false, e.ingestion_run_id=$run_id",
+                        id=entity.entity_id,
+                        tenant_id=tenant_id,
+                        canonical_id=entity.canonical_id,
+                        type=entity.type.value,
+                        name=entity.name,
+                        normalized_name=entity.normalized_name,
+                        aliases=entity.aliases,
+                        confidence=entity.confidence,
+                        run_id=run_id,
+                    )
                 for section in sections:
                     await tx.run(  # type: ignore[attr-defined]
                         "MERGE (s:Section {id: $id}) SET s.tenant_id=$tenant_id, s.doc_id=$doc_id, "
@@ -178,21 +194,6 @@ class Neo4jAdapter:
                             cid=chunk.chunk_id,
                             eid=eid,
                         )
-                for entity in entities:
-                    await tx.run(  # type: ignore[attr-defined]
-                        "MERGE (e:Entity {id: $id}) SET e.tenant_id=$tenant_id, "
-                        "e.canonical_id=$canonical_id, e.type=$type, e.name=$name, "
-                        "e.normalized_name=$normalized_name, e.aliases=$aliases, e.confidence=$confidence, "
-                        "e.active=false",
-                        id=entity.entity_id,
-                        tenant_id=tenant_id,
-                        canonical_id=entity.canonical_id,
-                        type=entity.type.value,
-                        name=entity.name,
-                        normalized_name=entity.normalized_name,
-                        aliases=entity.aliases,
-                        confidence=entity.confidence,
-                    )
                 for fact in facts:
                     await tx.run(  # type: ignore[attr-defined]
                         "MERGE (f:Fact {id: $id}) SET f.tenant_id=$tenant_id, f.handbook_id=$handbook_id, "

@@ -89,8 +89,8 @@ async def test_dual_ingest_idempotent_bridge_and_rollback() -> None:
             count_after = await repo.count_chunks(tenant)
             assert count_after == count_before
 
-            # Cross-handbook bridge: pump-n204 appears in both handbooks.
-            bridges = await neo4j.find_bridge(tenant, ["pump-n204"])
+            # Cross-handbook bridge: pump-n204 (canonical n-204) in both handbooks.
+            bridges = await neo4j.find_bridge(tenant, ["n-204"])
             assert len(bridges) == 1
             assert len(bridges[0]["per_handbook"]) == 2
 
@@ -105,12 +105,14 @@ async def test_dual_ingest_idempotent_bridge_and_rollback() -> None:
                 "sections",
                 "index_registry",
                 "ingestion_runs",
-                "ingestion_errors",
                 "handbooks",
             ):
                 await session.execute(
                     text(f"DELETE FROM {table} WHERE tenant_id = :t"), {"t": tenant}
                 )
+            await session.execute(
+                text("DELETE FROM ingestion_errors WHERE run_id = :r"), {"r": run_id}
+            )
             await session.execute(text("DELETE FROM tenants WHERE id = :t"), {"t": tenant})
             await session.commit()
         async with neo4j._driver.session() as session:

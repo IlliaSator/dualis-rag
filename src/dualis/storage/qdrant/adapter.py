@@ -69,7 +69,7 @@ class QdrantAdapter:
     """Thin async wrapper over Qdrant with version-alias support."""
 
     def __init__(self, url: str, dense_size: int = DEFAULT_DENSE_SIZE) -> None:
-        self.client = AsyncQdrantClient(url=url)
+        self.client = AsyncQdrantClient(url=url, check_compatibility=False)
         self.dense_size = dense_size
 
     async def close(self) -> None:
