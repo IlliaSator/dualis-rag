@@ -113,13 +113,9 @@ class QdrantAdapter:
     async def set_alias(self, alias: str, collection: str) -> None:
         await self.client.update_collection_aliases(
             change_aliases_operations=[
-                models.DeleteAliasOperation(
-                    delete_alias=models.DeleteAlias(alias_name=alias)
-                ),
+                models.DeleteAliasOperation(delete_alias=models.DeleteAlias(alias_name=alias)),
                 models.CreateAliasOperation(
-                    create_alias=models.CreateAlias(
-                        alias_name=alias, collection_name=collection
-                    )
+                    create_alias=models.CreateAlias(alias_name=alias, collection_name=collection)
                 ),
             ]
         )
