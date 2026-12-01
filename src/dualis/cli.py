@@ -1,28 +1,135 @@
-"""Command-line entry point for DUALIS RAG.
+"""Command-line entry point for DUALIS RAG (Typer).
 
-Phase 0 provides ``dualis --version``. Subcommands (ingest, search, ask, eval,
-admin) are added in later phases.
+Commands: ingest, reindex, stats, admin rollback. Search/ask/eval are added in
+later phases.
 """
 
 from __future__ import annotations
 
-import argparse
-import sys
+import asyncio
+from pathlib import Path
+
+import typer
 
 from dualis import __version__
+from dualis.config.settings import get_settings
+from dualis.ingestion.manifest import load_manifest
+from dualis.ingestion.pipeline import IngestionPipeline
+from dualis.llm.embeddings import HashingEmbedder
+from dualis.storage.neo4j import Neo4jAdapter
+from dualis.storage.postgres import (
+    PostgresRepository,
+    make_engine,
+    make_sessionmaker,
+)
+from dualis.storage.qdrant import QdrantAdapter
+
+app = typer.Typer(add_completion=False, help="DUALIS RAG CLI")
+admin_app = typer.Typer(help="Admin operations")
+app.add_typer(admin_app, name="admin")
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="dualis", description="DUALIS RAG CLI")
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"dualis {__version__}",
-    )
-    parser.parse_args(argv)
-    print(f"dualis {__version__}")
-    return 0
+def _version_callback(value: bool) -> None:
+    if value:
+        typer.echo(f"dualis {__version__}")
+        raise typer.Exit
+
+
+@app.callback()
+def main(
+    version: bool = typer.Option(
+        False, "--version", callback=_version_callback, is_eager=True, help="Show version and exit."
+    ),
+) -> None:
+    """DUALIS RAG."""
+
+
+async def _ingest(manifest_path: Path, base_dir: Path, run_id: str | None) -> None:
+    settings = get_settings()
+    manifest = load_manifest(manifest_path)
+    engine = make_engine(settings.database_url)
+    sessionmaker = make_sessionmaker(engine)
+    qdrant = QdrantAdapter(settings.qdrant_url)
+    neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
+    try:
+        async with sessionmaker() as session:
+            repo = PostgresRepository(session)
+            pipeline = IngestionPipeline(repo, qdrant, neo4j, HashingEmbedder(), settings.tenant_id)
+            report = await pipeline.ingest(manifest, base_dir, run_id=run_id)
+            await session.commit()
+        typer.echo(
+            f"status={report.status} run={report.run_id} docs={report.documents} "
+            f"chunks={report.chunks} facts={report.facts} entities={report.entities} "
+            f"collection={report.collection}"
+        )
+        if report.errors:
+            for err in report.errors:
+                typer.echo(f"error: {err}")
+            raise typer.Exit(code=1)
+    finally:
+        await qdrant.close()
+        await neo4j.close()
+        await engine.dispose()
+
+
+@app.command()
+def ingest(
+    manifest: Path = typer.Option(..., "--manifest", help="Handbook manifest YAML"),
+    base_dir: Path = typer.Option(..., "--base-dir", help="Directory with document files"),
+    run_id: str | None = typer.Option(None, "--run-id", help="Reuse a run id for idempotency"),
+) -> None:
+    """Ingest a handbook manifest into Postgres, Qdrant and Neo4j."""
+    asyncio.run(_ingest(manifest, base_dir, run_id))
+
+
+@app.command()
+def reindex(
+    manifest: Path = typer.Option(..., "--manifest"),
+    base_dir: Path = typer.Option(..., "--base-dir"),
+) -> None:
+    """Rebuild the index for a handbook from its manifest (new run)."""
+    asyncio.run(_ingest(manifest, base_dir, None))
+
+
+@app.command()
+def stats(handbook: str | None = typer.Option(None, "--handbook")) -> None:
+    """Show chunk counts per handbook."""
+    settings = get_settings()
+    engine = make_engine(settings.database_url)
+    sessionmaker = make_sessionmaker(engine)
+
+    async def _run() -> None:
+        async with sessionmaker() as session:
+            repo = PostgresRepository(session)
+            total = await repo.count_chunks(settings.tenant_id)
+            typer.echo(f"tenant={settings.tenant_id} total_chunks={total}")
+            if handbook:
+                count = await repo.count_chunks(settings.tenant_id, handbook)
+                typer.echo(f"handbook={handbook} chunks={count}")
+
+    try:
+        asyncio.run(_run())
+    finally:
+        asyncio.run(engine.dispose())
+
+
+@admin_app.command("rollback")
+def admin_rollback(
+    handbook: str = typer.Option(..., "--handbook"), to_run: str = typer.Option(..., "--to-run")
+) -> None:
+    """Roll back a handbook to a previous run (deactivates the given run's graph nodes)."""
+    settings = get_settings()
+    neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
+
+    async def _run() -> None:
+        await neo4j.rollback_run(settings.tenant_id, to_run)
+        typer.echo(f"rolled_back handbook={handbook} run={to_run}")
+
+    try:
+        asyncio.run(_run())
+    finally:
+        asyncio.run(neo4j.close())
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    app()

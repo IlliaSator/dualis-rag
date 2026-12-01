@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-import pytest
+from typer.testing import CliRunner
 
 import dualis
-from dualis.cli import main
+from dualis.cli import app
+
+runner = CliRunner()
 
 
 def test_version_is_semver() -> None:
@@ -14,9 +16,14 @@ def test_version_is_semver() -> None:
     assert all(part.isdigit() for part in parts)
 
 
-def test_cli_version_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit) as exc:
-        main(["--version"])
-    captured = capsys.readouterr()
-    assert exc.value.code == 0
-    assert dualis.__version__ in captured.out + captured.err
+def test_cli_version() -> None:
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert dualis.__version__ in result.stdout
+
+
+def test_cli_help_lists_commands() -> None:
+    result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    assert "ingest" in result.stdout
+    assert "stats" in result.stdout
