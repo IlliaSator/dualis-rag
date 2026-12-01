@@ -1,0 +1,12 @@
+# Default owners for everything.
+* @IlliaSator
+
+# Architecture and ADRs.
+/docs/adr/ @IlliaSator
+/docs/TECHNICAL_SPECIFICATION.md @IlliaSator
+
+# Security-sensitive paths.
+/security/ @IlliaSator
+/.github/workflows/ @IlliaSator
+/SECURITY.md @IlliaSator
+/LICENSE @IlliaSator

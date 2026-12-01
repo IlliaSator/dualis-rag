@@ -76,7 +76,7 @@ minversion = "8.0"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 addopts = "-q"
-pythonpath = ["src"]
+pythonpath = ["src", "scripts"]
 
 [tool.importlinter]
 root_package = "dualis"
