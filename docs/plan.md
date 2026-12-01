@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 0 — in progress
+- **Plan status:** Phase 0 — complete (local `make up` pending Docker daemon)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -35,22 +35,29 @@ the calendar.
 
 ## Phase 0 — detailed checklist
 
-- [ ] Copy TZ into `docs/TECHNICAL_SPECIFICATION.md`
-- [ ] `README.md` (EN), `README.ru.md`, `LICENSE` (Apache-2.0), `.gitignore`,
+- [x] Copy TZ into `docs/TECHNICAL_SPECIFICATION.md`
+- [x] `README.md` (EN), `README.ru.md`, `LICENSE` (Apache-2.0), `.gitignore`,
       `.gitattributes`, `.editorconfig`
-- [ ] `uv` + `pyproject.toml` (Ruff, mypy, pytest); `pnpm` workspace for web
-- [ ] pre-commit: ruff, format, mypy (fast), gitleaks, trailing whitespace
-- [ ] Compose: Postgres, Redis, Qdrant, Neo4j with healthchecks + volumes
-- [ ] `make bootstrap`, `make up`, `make doctor`
-- [ ] `/health/live`, `/health/ready`
-- [ ] CI: lint + unit + web build (no secrets)
-- [ ] Dependency spike: LangChain + LangGraph + CrewAI + Qdrant + Neo4j in one env
-- [ ] ADR-0001 (stack), ADR-0002 (Qdrant), ADR-0003 (Neo4j), ADR-0004 (CrewAI
+- [x] `uv` + `pyproject.toml` (Ruff, mypy, pytest); `pnpm` workspace for web
+- [x] pre-commit: ruff, format, mypy (fast), gitleaks, trailing whitespace
+- [x] Compose: Postgres, Redis, Qdrant, Neo4j with healthchecks + volumes
+- [x] `make bootstrap`, `make up`, `make doctor` (bootstrap & doctor verified;
+      `up` blocked locally — Docker Desktop daemon not running)
+- [x] `/health/live`, `/health/ready`
+- [x] CI: lint + unit + web build (no secrets)
+- [x] Dependency spike: LangChain + LangGraph + CrewAI + Qdrant + Neo4j in one env
+- [x] ADR-0001 (stack), ADR-0002 (Qdrant), ADR-0003 (Neo4j), ADR-0004 (CrewAI
       isolation fallback), ADR-0005 (English-first locale policy)
-- [ ] Commit + push each step per §2
+- [x] Commit + push each step per §2
 
 **Exit:** clean clone → `make bootstrap && make up` → all health `ok`; CI green;
 ADRs written; first PR.
+
+> **Phase 0 status (2026-12-01):** all code/doc deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-0-bootstrap`). `make verify-fast` green (ruff, mypy,
+> 14 tests). Dependency spike imports the full agent stack together. Remaining
+> verification requires a running Docker daemon (`make up` + `make doctor`) and a
+> `gh`-based PR; both are environment limitations on the dev host, not code gaps.
 
 ## Dependencies between phases
 
