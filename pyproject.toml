@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dualis-rag"
+version = "0.1.0"
+description = "DUALIS RAG — dual-source agentic RAG with verifiable citations"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Illia Sator" }]
+keywords = ["rag", "crag", "langgraph", "crewai", "qdrant", "neo4j", "citations"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "pydantic>=2.9,<3.0",
+  "pydantic-settings>=2.6,<3.0",
+  "structlog>=24.4,<25.0",
+  "sse-starlette>=2.1,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9.0",
+  "pytest-asyncio>=0.24,<1.0",
+  "httpx>=0.27,<1.0",
+  "ruff>=0.7,<1.0",
+  "mypy>=1.13,<2.0",
+  "import-linter>=2.0,<3.0",
+]
+
+[project.scripts]
+dualis = "dualis.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dualis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["docs", "data", "apps", "infra", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["N806"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/dualis"]
+mypy_path = "src"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[[tool.mypy.overrides]]
+module = ["crewai.*", "langchain.*", "langgraph.*", "qdrant_client.*", "neo4j.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.importlinter]
+root_package = "dualis"
+
+[[tool.importlinter.contracts]]
+name = "contracts must not import infrastructure"
+source_modules = ["dualis.contracts"]
+forbidden_modules = ["dualis.storage", "dualis.api", "dualis.crew"]
+
+[[tool.importlinter.contracts]]
+name = "crew must not import orchestrator"
+source_modules = ["dualis.crew"]
+forbidden_modules = ["dualis.orchestrator"]
