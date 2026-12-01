@@ -85,7 +85,7 @@ disallow_untyped_defs = true
 disallow_incomplete_defs = true
 
 [[tool.mypy.overrides]]
-module = ["crewai.*", "langchain.*", "langgraph.*", "qdrant_client.*", "neo4j.*"]
+module = ["crewai.*", "langchain.*", "langgraph.*", "qdrant_client.*", "neo4j.*", "yaml.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
