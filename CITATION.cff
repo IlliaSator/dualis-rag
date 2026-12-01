@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use DUALIS RAG in your research, please cite it as below."
+title: "DUALIS RAG: Dual-Source Agentic RAG with Verifiable Citations"
+abstract: >-
+  A production-oriented demonstration of a multi-agent, citation-first RAG system
+  that answers questions over two independent handbooks (equipment and operations)
+  without blending them, surfaces cross-handbook conflicts, and abstains when
+  evidence is insufficient.
+authors:
+  - family-names: "Sator"
+    given-names: "Illia"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/IlliaSator/dualis-rag"
+keywords:
+  - rag
+  - crag
+  - langgraph
+  - crewai
+  - qdrant
+  - neo4j
+  - verifiable-citations

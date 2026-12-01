@@ -1,0 +1,10 @@
+DUALIS RAG
+Copyright 2026 Illia Sator
+
+This product includes software developed by the DUALIS RAG project.
+
+Portions of this software are licensed under the Apache License, Version 2.0
+(see LICENSE). Third-party components retain their own licenses; see LICENSES.md
+and the lockfiles for the complete list.
+
+Demo data in data/demo/ is synthetic and licensed under CC BY 4.0.
