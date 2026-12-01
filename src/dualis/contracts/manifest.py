@@ -61,6 +61,17 @@ class HandbookManifest(BaseModel):
     source: ManifestSource
     documents: list[ManifestDocument] = Field(default_factory=list)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _flatten_handbook(cls, data: object) -> object:
+        # Accept the §11.2 nested form (``handbook:`` + ``documents:``) as well
+        # as a flat mapping.
+        if isinstance(data, dict) and isinstance(data.get("handbook"), dict):
+            merged = dict(data["handbook"])
+            merged["documents"] = data.get("documents", [])
+            return merged
+        return data
+
     @model_validator(mode="after")
     def _document_ids_unique(self) -> HandbookManifest:
         seen: set[str] = set()

@@ -71,3 +71,25 @@ def test_resolve_documents_ok(tmp_path: Path) -> None:
     manifest = load_manifest(_write(tmp_path, VALID))
     resolved = resolve_documents(manifest, tmp_path)
     assert resolved[0][1].name == "eq-m-017.md"
+
+
+def test_nested_handbook_form(tmp_path: Path) -> None:
+    nested = {
+        "handbook": {k: v for k, v in VALID.items() if k != "documents"},
+        "documents": VALID["documents"],
+    }
+    manifest = load_manifest(_write(tmp_path, nested))
+    assert manifest.id.value == "equipment"
+    assert manifest.documents[0].doc_id == "eq-m-017"
+
+
+def test_real_demo_manifests_load() -> None:
+    base = Path(__file__).parent.parent.parent / "data" / "demo"
+    equipment = load_manifest(base / "manifest.equipment.yaml")
+    operations = load_manifest(base / "manifest.operations.yaml")
+    assert equipment.id.value == "equipment"
+    assert len(equipment.documents) == 3
+    assert operations.id.value == "operations"
+    assert len(operations.documents) == 3
+    # The demo corpus is English-first.
+    assert all(d.language.value == "en" for d in equipment.documents + operations.documents)

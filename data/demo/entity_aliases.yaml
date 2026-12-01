@@ -1,0 +1,28 @@
+# Canonical entity aliases for the demo corpus.
+equipment:
+  pump-n204:
+    - N-204
+    - pump n 204
+    - n204
+  compressor-k12:
+    - K-12
+    - compressor k 12
+failure_codes:
+  f-204:
+    - F204
+    - fault 204
+  f-301:
+    - F301
+    - overtemperature
+procedures:
+  ops-p-017:
+    - OPS-P-017
+    - vibration inspection
+  ops-p-004:
+    - OPS-P-004
+    - lockout tagout
+roles:
+  mechanic:
+    - mechanical technician
+  shift-supervisor:
+    - shift supervisor

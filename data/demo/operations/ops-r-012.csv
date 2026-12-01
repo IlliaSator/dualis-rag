@@ -1,0 +1,4 @@
+task,ppe,permit_required
+vibration_inspection,safety glasses and gloves,true
+seal_replacement,face shield and gloves,true
+oil_change,gloves,true

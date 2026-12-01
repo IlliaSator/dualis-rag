@@ -1,0 +1,4 @@
+parameter,value,unit,condition
+max_pressure,10,bar,continuous duty
+oil_capacity,12,L,
+rated_speed,2950,rpm,at 50 Hz

@@ -1,0 +1,43 @@
+handbook:
+  id: equipment
+  title: "Equipment and Failure Handbook"
+  authority: primary
+  owner: "Engineering"
+  default_acl: ["demo-users"]
+  language: en
+  profile: equipment_profile
+  source:
+    type: local
+    path: data/demo/equipment
+
+documents:
+  - doc_id: eq-m-017
+    file: eq-m-017.md
+    title: "Pump N-204. Operation and Maintenance Manual"
+    doc_type: manual
+    version: "3.2"
+    effective_from: 2025-03-01
+    effective_to: null
+    language: en
+    authority: primary
+    acl_groups: ["demo-users"]
+  - doc_id: eq-d-012
+    file: eq-d-012.csv
+    title: "Compressor K-12 Datasheet"
+    doc_type: table
+    version: "1.4"
+    effective_from: 2024-11-15
+    effective_to: null
+    language: en
+    authority: primary
+    acl_groups: ["demo-users"]
+  - doc_id: eq-c-001
+    file: eq-c-001.md
+    title: "Fault Code Catalog F-xxx"
+    doc_type: catalog
+    version: "2.0"
+    effective_from: 2025-01-10
+    effective_to: null
+    language: en
+    authority: reference
+    acl_groups: ["demo-users"]

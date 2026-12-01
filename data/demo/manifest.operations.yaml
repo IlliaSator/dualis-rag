@@ -1,0 +1,43 @@
+handbook:
+  id: operations
+  title: "Operations and Compliance Handbook"
+  authority: primary
+  owner: "Operations / HSE"
+  default_acl: ["demo-users"]
+  language: en
+  profile: operations_profile
+  source:
+    type: local
+    path: data/demo/operations
+
+documents:
+  - doc_id: ops-p-017
+    file: ops-p-017.md
+    title: "OPS-P-017 Vibration Inspection"
+    doc_type: procedure
+    version: "1.1"
+    effective_from: 2025-06-01
+    effective_to: null
+    language: en
+    authority: primary
+    acl_groups: ["demo-users"]
+  - doc_id: ops-p-004
+    file: ops-p-004.md
+    title: "OPS-P-004 Lockout/Tagout"
+    doc_type: procedure
+    version: "2.3"
+    effective_from: 2024-09-01
+    effective_to: null
+    language: en
+    authority: primary
+    acl_groups: ["demo-users"]
+  - doc_id: ops-r-012
+    file: ops-r-012.csv
+    title: "OPS-R-012 Work Permit and PPE Matrix"
+    doc_type: regulation
+    version: "1.0"
+    effective_from: 2025-01-01
+    effective_to: null
+    language: en
+    authority: primary
+    acl_groups: ["demo-users"]
