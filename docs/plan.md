@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 0 — complete (local `make up` pending Docker daemon)
+- **Plan status:** Phase 1 — complete (ingestion); next: Phase 2 (Retrieval)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -58,6 +58,32 @@ ADRs written; first PR.
 > 14 tests). Dependency spike imports the full agent stack together. Remaining
 > verification requires a running Docker daemon (`make up` + `make doctor`) and a
 > `gh`-based PR; both are environment limitations on the dev host, not code gaps.
+
+## Phase 1 — detailed checklist
+
+- [x] Mini demo corpus (3 equipment + 3 operations) + manifests + entity aliases
+- [x] Parsers: Markdown + CSV + PDF fixture (+ normalization)
+- [x] Structure-aware chunking profiles (equipment/operations) + golden tests
+- [x] Qdrant two collections + aliases + payload indexes
+- [x] Neo4j constraints + ingestion nodes/edges + activation/rollback
+- [x] Postgres metadata + Alembic initial migration + repositories
+- [x] Facts: parameter, failure_code, interval, procedure_step, role_requirement
+- [x] Entity extraction + aliases
+- [x] Validation/quarantine (missing files → failed_activation, no alias)
+- [x] Activation/rollback + deterministic ids (idempotent re-ingest)
+- [x] CLI: `dualis ingest`, `dualis reindex`, `dualis stats`, `dualis admin rollback`
+- [x] Commit + push each step per §2
+
+**Exit:** two runs → no duplicates (16 chunks stable); graph bridge found
+(pump-n204 in both handbooks); rollback returns old version; ingestion report
+without errors; integration tests green.
+
+> **Phase 1 status (2026-12-01):** all deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-1-ingestion`). `make verify-fast` green; full
+> `pytest` = 47 passed, 3 skipped (stack extra). Verified against the live
+> Compose stack: `dualis ingest` both handbooks, `dualis stats` (16 chunks),
+> `make doctor` 7/7, and `pytest tests/integration` (idempotent dual ingest,
+> cross-handbook bridge, rollback) all pass.
 
 ## Dependencies between phases
 

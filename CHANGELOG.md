@@ -6,6 +6,27 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 1 (ingestion)
+
+- Contracts (manifest, document, section, chunk, entity, fact, conflict) and
+  deterministic UUIDv5 identifiers with normalized content hashing.
+- PostgreSQL source of truth: SQLAlchemy 2 async models, tenant-scoped
+  repository (idempotent upserts, atomic index activation), Alembic migration.
+- Qdrant adapter: per-version dense+sparse collections, payload indexes, aliases.
+- Neo4j adapter: constraints, staged ingestion graph, activation/rollback,
+  parameterized cross-handbook bridge query.
+- Parsers (Markdown, CSV, PDF) + conservative normalization.
+- Structure-aware chunking profiles (equipment/operations) that never split tables.
+- Rule-based entity/fact extraction (parameter, failure_code, interval,
+  procedure_step, role_requirement).
+- Ingestion pipeline (parse→chunk→extract→stage→validate→activate/rollback) with
+  a deterministic HashingEmbedder port for tests/offline demo.
+- Typer CLI: `dualis ingest`, `dualis reindex`, `dualis stats`,
+  `dualis admin rollback`.
+- Mini demo corpus (3 equipment + 3 operations) with a deliberate interval
+  conflict and an F-204 → OPS-P-017 cross-handbook link.
+- Integration tests: idempotent dual ingest, graph bridge, rollback.
+
 ### Added — Phase 0 (bootstrap)
 
 - Repository hygiene: Apache-2.0 code license, English-first `README.md` with
