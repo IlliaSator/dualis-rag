@@ -51,6 +51,9 @@ class FakeRepo:
     async def create_run(self, run: object) -> None:
         pass
 
+    async def ensure_tenant(self, tenant_id: str, slug: str, name: str) -> None:
+        pass
+
     async def upsert_documents(self, documents: list[object]) -> int:
         return len(documents)
 

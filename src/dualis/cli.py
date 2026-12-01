@@ -36,12 +36,17 @@ def _version_callback(value: bool) -> None:
 
 
 @app.callback()
-def main(
+def _main(
     version: bool = typer.Option(
         False, "--version", callback=_version_callback, is_eager=True, help="Show version and exit."
     ),
 ) -> None:
     """DUALIS RAG."""
+
+
+def main() -> None:
+    """Console entry point: invoke the Typer application."""
+    app()
 
 
 async def _ingest(manifest_path: Path, base_dir: Path, run_id: str | None) -> None:
@@ -99,18 +104,18 @@ def stats(handbook: str | None = typer.Option(None, "--handbook")) -> None:
     sessionmaker = make_sessionmaker(engine)
 
     async def _run() -> None:
-        async with sessionmaker() as session:
-            repo = PostgresRepository(session)
-            total = await repo.count_chunks(settings.tenant_id)
-            typer.echo(f"tenant={settings.tenant_id} total_chunks={total}")
-            if handbook:
-                count = await repo.count_chunks(settings.tenant_id, handbook)
-                typer.echo(f"handbook={handbook} chunks={count}")
+        try:
+            async with sessionmaker() as session:
+                repo = PostgresRepository(session)
+                total = await repo.count_chunks(settings.tenant_id)
+                typer.echo(f"tenant={settings.tenant_id} total_chunks={total}")
+                if handbook:
+                    count = await repo.count_chunks(settings.tenant_id, handbook)
+                    typer.echo(f"handbook={handbook} chunks={count}")
+        finally:
+            await engine.dispose()
 
-    try:
-        asyncio.run(_run())
-    finally:
-        asyncio.run(engine.dispose())
+    asyncio.run(_run())
 
 
 @admin_app.command("rollback")
@@ -122,13 +127,13 @@ def admin_rollback(
     neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
 
     async def _run() -> None:
-        await neo4j.rollback_run(settings.tenant_id, to_run)
-        typer.echo(f"rolled_back handbook={handbook} run={to_run}")
+        try:
+            await neo4j.rollback_run(settings.tenant_id, to_run)
+            typer.echo(f"rolled_back handbook={handbook} run={to_run}")
+        finally:
+            await neo4j.close()
 
-    try:
-        asyncio.run(_run())
-    finally:
-        asyncio.run(neo4j.close())
+    asyncio.run(_run())
 
 
 if __name__ == "__main__":

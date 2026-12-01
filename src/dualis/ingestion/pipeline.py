@@ -107,6 +107,7 @@ class IngestionPipeline:
         collection = f"hb_{handbook}_{run_id.split('-')[0]}"
         report = IngestionReport(run_id=run_id, handbook_id=handbook, collection=collection)
 
+        await self.repo.ensure_tenant(self.tenant_id, self.tenant_id, self.tenant_id)
         await self.repo.create_run(
             IngestionRun(
                 id=run_id,
