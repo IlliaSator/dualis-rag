@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+.pnpm-store/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Data / models / artifacts
+data/sources/
+data/uploads/
+*.bin
+*.safetensors
+*.gguf
+*.pdf
+!tests/fixtures/**/*.pdf
+*.dump
+*.snapshot
+
+# Docker / volumes
+.docker-data/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# MkDocs
+site/

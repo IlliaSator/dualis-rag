@@ -1,0 +1,88 @@
+# DUALIS RAG — Implementation Plan
+
+This plan is the working roadmap for the AI agent-executor. It mirrors the phases
+in [TECHNICAL_SPECIFICATION.md §25](TECHNICAL_SPECIFICATION.md) and is updated at
+every phase gate. The transition criterion between phases is **exit criteria**, not
+the calendar.
+
+- **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
+- **Spec version:** 1.1.0
+- **Plan status:** Phase 0 — in progress
+- **Default locale:** `en` (Russian on demand)
+
+## Working protocol (summary)
+
+- One agent, one active branch `agent/<phase>-<slug>`; `main` is protected.
+- Vertical slices: code + test + docs in one green increment.
+- After every successful action: atomic commit + `git push`; the action is not done
+  until the remote SHA equals the local SHA (`PUSH_OK`). See
+  [`docs/agent-protocol.md`](agent-protocol.md).
+- No secrets, no `git add -A`, no `--no-verify`, no force-push to `main`.
+
+## Phases
+
+| Phase | Goal | Key deliverables | Exit criteria |
+|---|---|---|---|
+| **0. Bootstrap** | Repo + stack compatibility | TZ in repo, README EN/RU, LICENSE, pre-commit, CI skeleton, Compose, health, Makefile, ADR-0001..0005 | `make up` + health, CI green, dependency smoke, first push |
+| **1. Ingestion** | Two handbooks into Qdrant/Neo4j/Postgres | Demo corpus, MD/PDF/CSV parsers, chunking, facts, entities, validation, alias/rollback | Dual ingest idempotent; counts; graph bridge; rollback |
+| **2. Retrieval** | Hybrid search + graph | Dense/sparse/RRF/rerank, graph/fact, context, eval harness (30 Q) | Recall@20 ≥ 0.80 on mini; p95 ≤ 3 s; source quotas |
+| **3. CRAG** | Sufficiency + correction | Grader, thresholds, actions, refinement, conflicts, abstention | Decision-table tests; conflict fixtures; abstention ≥ 0.9 |
+| **4. LangGraph** | Managed orchestrator | State, nodes, edges, checkpointer, budgets, SSE, HITL skeleton | Path/resume/stream tests; query API |
+| **5. CrewAI** | Deep investigation | Agents/tasks YAML, tools, validation, fallback, limits | Deep query; fallback; no writes; cost in budget |
+| **6. API/UI** | Product | FastAPI endpoints, auth, Next.js chat, citations, conflict, admin, feedback, i18n | E2E 14 scenarios; EN default + RU switch; a11y; quickstart |
+| **7. Eval/Hardening** | Proven quality | 150 questions, Ragas/judge, load, security, observability, runbooks, backup | Metrics §3.4; scans; load; human review |
+| **8. Release** | Public GitHub | README, docs, GIF, GHCR, release, Pages, topics | Release checklist §22.10 |
+
+## Phase 0 — detailed checklist
+
+- [ ] Copy TZ into `docs/TECHNICAL_SPECIFICATION.md`
+- [ ] `README.md` (EN), `README.ru.md`, `LICENSE` (Apache-2.0), `.gitignore`,
+      `.gitattributes`, `.editorconfig`
+- [ ] `uv` + `pyproject.toml` (Ruff, mypy, pytest); `pnpm` workspace for web
+- [ ] pre-commit: ruff, format, mypy (fast), gitleaks, trailing whitespace
+- [ ] Compose: Postgres, Redis, Qdrant, Neo4j with healthchecks + volumes
+- [ ] `make bootstrap`, `make up`, `make doctor`
+- [ ] `/health/live`, `/health/ready`
+- [ ] CI: lint + unit + web build (no secrets)
+- [ ] Dependency spike: LangChain + LangGraph + CrewAI + Qdrant + Neo4j in one env
+- [ ] ADR-0001 (stack), ADR-0002 (Qdrant), ADR-0003 (Neo4j), ADR-0004 (CrewAI
+      isolation fallback), ADR-0005 (English-first locale policy)
+- [ ] Commit + push each step per §2
+
+**Exit:** clean clone → `make bootstrap && make up` → all health `ok`; CI green;
+ADRs written; first PR.
+
+## Dependencies between phases
+
+```text
+Phase 0 ──> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4 ──> Phase 5
+                    \                                  /
+                     └──────────> Phase 6 <───────────┘
+                                   |
+                                   v
+                                Phase 7 ──> Phase 8
+```
+
+- Phase 4 (LangGraph) depends on stable retrieval (Phase 2) and CRAG (Phase 3).
+- Phase 5 (CrewAI) is not started until retrieval + CRAG are stable.
+- Phase 6 (UI) consumes the API from Phase 4 and the i18n catalogs from Phase 0.
+
+## Risks (top-level, see §27 for the full register)
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| LangChain/LangGraph/CrewAI version incompatibility | Medium | High | Phase 0 spike, lockfiles, ADR-0004, optional separate `crew-worker` |
+| PDF table parsing loses units/conditions | High | High | `equipment_profile` keeps headers/units; quarantine low-quality tables |
+| Docker daemon unavailable on dev host | Medium | Medium | `make doctor` reports; CI is the canonical Linux environment |
+| LLM provider unavailable | Medium | Medium | Predictable degradation, retry/backoff, circuit breaker |
+| Accidental secret in history | Low | High | gitleaks pre-commit + CI, `.env` ignored, rotate if leaked |
+
+## Definition of Done
+
+See [TECHNICAL_SPECIFICATION.md §26](TECHNICAL_SPECIFICATION.md). A phase is done
+only when its exit criteria pass, `make verify` is green, docs are updated, the PR
+is open, CI is green, and the agent report contains `PUSH_OK`.
+
+## Change log
+
+- 2026-12-01 — plan created; Phase 0 started.
