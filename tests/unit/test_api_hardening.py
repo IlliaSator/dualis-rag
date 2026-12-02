@@ -85,3 +85,11 @@ def test_idempotency_returns_cached_response() -> None:
     assert first.status_code == 200
     assert first.json() == second.json()
     assert retriever.calls == 1
+
+
+def test_metrics_endpoint() -> None:
+    client, _ = _client()
+    client.post("/query", json={"query": "max temperature N-204"})
+    resp = client.get("/metrics")
+    assert resp.status_code == 200
+    assert "dualis_query_total" in resp.text

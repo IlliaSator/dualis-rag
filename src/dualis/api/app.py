@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from dualis import __version__
@@ -99,6 +99,14 @@ def create_app(deps_provider: DepsProvider | None = None) -> FastAPI:
     app.include_router(create_query_router(deps_provider or _default_deps_provider()))
     app.include_router(feedback_router)
     app.include_router(admin_router)
+
+    @app.get("/metrics", include_in_schema=False)
+    async def metrics() -> Response:
+        from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+
+        from dualis.api.metrics import registry
+
+        return Response(content=generate_latest(registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.get("/health/live", response_model=LiveResponse, tags=["health"])
     async def live() -> LiveResponse:

@@ -9,8 +9,10 @@ from fastapi import APIRouter, Query
 from pydantic import BaseModel, ConfigDict
 from starlette.responses import StreamingResponse
 
+from dualis.api.metrics import query_abstain_total, query_conflict_total, query_total
 from dualis.contracts.answer import FinalAnswer
 from dualis.contracts.common import Locale
+from dualis.contracts.crag import CragAction, CragDecision, SufficiencyGrade
 from dualis.orchestrator.deps import OrchestratorDeps
 from dualis.orchestrator.graph import build_graph, stream_query
 from dualis.orchestrator.state import QueryState
@@ -38,13 +40,16 @@ def create_query_router(deps_provider: DepsProvider) -> APIRouter:
         )
         decision = state.get("decision")
         if decision is None:
-            from dualis.contracts.crag import CragAction, CragDecision, SufficiencyGrade
-
             decision = CragDecision(
                 action=CragAction.abstain,
                 grade=SufficiencyGrade.out_of_scope,
                 reason="no_decision",
             )
+        query_total.inc()
+        if decision.action is CragAction.abstain:
+            query_abstain_total.inc()
+        if decision.conflict_ids:
+            query_conflict_total.inc()
         return FinalAnswer(
             answer=state.get("answer", ""),
             citations=state.get("citations", []),

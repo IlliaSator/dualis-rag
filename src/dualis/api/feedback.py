@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field
 
 from dualis.api.deps import current_user
+from dualis.api.metrics import feedback_total
 
 router = APIRouter(tags=["feedback"])
 
@@ -26,6 +27,7 @@ async def submit_feedback(
     body: FeedbackRequest, user: str = Depends(current_user)
 ) -> dict[str, object]:
     _feedback.append({**body.model_dump(), "user": user})
+    feedback_total.inc()
     return {"status": "accepted", "count": len(_feedback)}
 
 
