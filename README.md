@@ -65,9 +65,17 @@ question -> analyze (intent, entities, language)
 
 Requirements: Docker + Docker Compose (running), `uv`, `make`, Python 3.12, Node 22 + pnpm (or run the commands manually).
 
-**Install & start Docker** (one-time): install Docker Desktop (Windows/macOS) or Docker Engine (Linux), then start it and verify:
+**Install & start Docker** (one-time):
+- **Windows / macOS:** install Docker Desktop and launch it (Start menu / Applications).
+- **Linux:** install Docker Engine, then start the daemon:
+  ```bash
+  sudo systemctl start docker      # start now
+  sudo systemctl enable docker     # optional: start on boot
+  ```
+
+Verify the daemon is running:
 ```bash
-docker info      # must succeed (daemon running)
+docker info
 docker compose version
 ```
 
@@ -78,11 +86,10 @@ make up          # start postgres, redis, qdrant, neo4j, api, worker, web
 make doctor      # verify health -> 7/7
 ```
 
-Load the demo corpus (two handbooks):
-
+Run the CLI via `uv run dualis ...` (or activate `.venv` first). Load the demo corpus:
 ```bash
-dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment
-dualis ingest --manifest data/demo/manifest.operations.yaml --base-dir data/demo/operations
+uv run dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment
+uv run dualis ingest --manifest data/demo/manifest.operations.yaml --base-dir data/demo/operations
 ```
 
 Open the web UI at **http://localhost:3000** and ask a question in English
@@ -97,10 +104,10 @@ Open the web UI at **http://localhost:3000** and ask a question in English
 
 ### CLI
 ```bash
-dualis search --query "max temperature N-204"
-dualis stats
-dualis eval --dataset data/eval/questions.jsonl
-dualis admin rollback --handbook equipment --to-run <run_id>   # requires admin token
+uv run dualis search --query "max temperature N-204"
+uv run dualis stats
+uv run dualis eval --dataset data/eval/questions.jsonl
+uv run dualis admin rollback --handbook equipment --to-run <run_id>   # requires admin token
 ```
 
 ### HTTP API (FastAPI, http://localhost:8000)
@@ -169,7 +176,7 @@ your own data:
    ```
 2. Put the files in the directory and ingest:
    ```bash
-   dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
+   uv run dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
    ```
 3. Repeat for the second handbook, then ask questions (web/CLI/API).
 

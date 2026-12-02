@@ -64,9 +64,17 @@ DUALIS RAG (Dual-Source Agentic RAG) — citation-first RAG-система, ко
 
 Требуется: Docker + Docker Compose (запущенный), `uv`, `make`, Python 3.12, Node 22 + pnpm (или выполните команды вручную).
 
-**Установка и запуск Docker** (один раз): установите Docker Desktop (Windows/macOS) или Docker Engine (Linux), запустите его и проверьте:
+**Установка и запуск Docker** (один раз):
+- **Windows / macOS:** установите Docker Desktop и запустите его (меню «Пуск» / Applications).
+- **Linux:** установите Docker Engine, затем запустите демон:
+  ```bash
+  sudo systemctl start docker      # запустить сейчас
+  sudo systemctl enable docker     # опционально: автозапуск
+  ```
+
+Проверьте, что демон запущен:
 ```bash
-docker info      # должен завершиться успешно (демон запущен)
+docker info
 docker compose version
 ```
 
@@ -77,11 +85,10 @@ make up          # поднять postgres, redis, qdrant, neo4j, api, worker, w
 make doctor      # проверить здоровье -> 7/7
 ```
 
-Загрузите демо-корпус (два справочника):
-
+CLI запускайте через `uv run dualis ...` (или активируйте `.venv`). Загрузка демо-корпуса:
 ```bash
-dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment
-dualis ingest --manifest data/demo/manifest.operations.yaml --base-dir data/demo/operations
+uv run dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment
+uv run dualis ingest --manifest data/demo/manifest.operations.yaml --base-dir data/demo/operations
 ```
 
 Откройте веб-интерфейс на **http://localhost:3000** и задайте вопрос по-английски
@@ -96,10 +103,10 @@ dualis ingest --manifest data/demo/manifest.operations.yaml --base-dir data/demo
 
 ### CLI
 ```bash
-dualis search --query "max temperature N-204"
-dualis stats
-dualis eval --dataset data/eval/questions.jsonl
-dualis admin rollback --handbook equipment --to-run <run_id>   # нужен admin-токен
+uv run dualis search --query "max temperature N-204"
+uv run dualis stats
+uv run dualis eval --dataset data/eval/questions.jsonl
+uv run dualis admin rollback --handbook equipment --to-run <run_id>   # нужен admin-токен
 ```
 
 ### HTTP API (FastAPI, http://localhost:8000)
@@ -168,7 +175,7 @@ RERANKER_MODEL=BAAI/bge-reranker-v2-m3
    ```
 2. Положите файлы в каталог и загрузите:
    ```bash
-   dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
+   uv run dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
    ```
 3. Повторите для второго справочника и задавайте вопросы (web/CLI/API).
 
