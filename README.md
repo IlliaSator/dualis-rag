@@ -86,6 +86,8 @@ make up          # start postgres, redis, qdrant, neo4j, api, worker, web
 make doctor      # verify health -> 7/7
 ```
 
+> `make up` runs `docker compose up -d --build` (starts the **containers**). The Docker **daemon** must already be running (see above) — `docker compose up` does not start the daemon itself.
+
 Run the CLI via `uv run dualis ...` (or activate `.venv` first). Load the demo corpus:
 ```bash
 uv run dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment

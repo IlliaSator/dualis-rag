@@ -85,6 +85,8 @@ make up          # поднять postgres, redis, qdrant, neo4j, api, worker, w
 make doctor      # проверить здоровье -> 7/7
 ```
 
+> `make up` запускает `docker compose up -d --build` (поднимает **контейнеры**). Демон Docker должен быть уже запущен (см. выше) — `docker compose up` сам демон не запускает.
+
 CLI запускайте через `uv run dualis ...` (или активируйте `.venv`). Загрузка демо-корпуса:
 ```bash
 uv run dualis ingest --manifest data/demo/manifest.equipment.yaml  --base-dir data/demo/equipment
