@@ -37,6 +37,8 @@ dependencies = [
   "pint>=0.24,<1.0",
   "tenacity>=8.2,<9.0",
   "typer>=0.12,<1.0",
+  "langgraph>=0.2,<1.0",
+  "langchain-core>=0.3,<1.0",
 ]
 
 [project.optional-dependencies]
@@ -50,8 +52,6 @@ dev = [
   "pre-commit>=4.0,<5.0",
 ]
 stack = [
-  "langchain>=0.3",
-  "langgraph>=0.2",
   "crewai>=0.80",
 ]
 
