@@ -13,7 +13,7 @@ import importlib
 import sys
 
 MODULES = [
-    "langchain",
+    "langchain_core",
     "langgraph",
     "crewai",
     "qdrant_client",

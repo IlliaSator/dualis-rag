@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-MODULES = ["langchain", "langgraph", "crewai", "qdrant_client", "neo4j"]
+MODULES = ["langchain_core", "langgraph", "crewai", "qdrant_client", "neo4j"]
 
 
 @pytest.mark.parametrize("name", MODULES)
