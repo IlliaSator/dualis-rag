@@ -65,6 +65,13 @@ question -> analyze (intent, entities, language)
 
 Requirements: Docker + Docker Compose (running), `uv`, `make`, Python 3.12, Node 22 + pnpm (or run the commands manually).
 
+**Install & start Docker** (one-time): install Docker Desktop (Windows/macOS) or Docker Engine (Linux), then start it and verify:
+```bash
+docker info      # must succeed (daemon running)
+docker compose version
+```
+
+Then:
 ```bash
 make bootstrap   # install uv deps (+ pnpm deps for web)
 make up          # start postgres, redis, qdrant, neo4j, api, worker, web

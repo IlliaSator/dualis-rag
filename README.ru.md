@@ -64,6 +64,13 @@ DUALIS RAG (Dual-Source Agentic RAG) — citation-first RAG-система, ко
 
 Требуется: Docker + Docker Compose (запущенный), `uv`, `make`, Python 3.12, Node 22 + pnpm (или выполните команды вручную).
 
+**Установка и запуск Docker** (один раз): установите Docker Desktop (Windows/macOS) или Docker Engine (Linux), запустите его и проверьте:
+```bash
+docker info      # должен завершиться успешно (демон запущен)
+docker compose version
+```
+
+Затем:
 ```bash
 make bootstrap   # установить uv-зависимости (+ pnpm для web)
 make up          # поднять postgres, redis, qdrant, neo4j, api, worker, web
