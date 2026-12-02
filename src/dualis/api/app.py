@@ -8,11 +8,14 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from functools import lru_cache
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from dualis import __version__
+from dualis.api.query import DepsProvider, create_query_router
+from dualis.orchestrator.deps import OrchestratorDeps
 
 
 class LiveResponse(BaseModel):
@@ -35,12 +38,30 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-def create_app() -> FastAPI:
+@lru_cache(maxsize=1)
+def _default_deps_provider() -> DepsProvider:
+    from dualis.config.settings import get_settings
+    from dualis.orchestrator.factory import build_deps
+    from dualis.storage.postgres import make_engine, make_sessionmaker
+
+    settings = get_settings()
+    engine = make_engine(settings.database_url)
+    sessionmaker = make_sessionmaker(engine)
+
+    async def provider() -> OrchestratorDeps:
+        session = sessionmaker()
+        return await build_deps(settings, session)
+
+    return provider
+
+
+def create_app(deps_provider: DepsProvider | None = None) -> FastAPI:
     app = FastAPI(
         title="DUALIS RAG API",
         version=__version__,
         lifespan=lifespan,
     )
+    app.include_router(create_query_router(deps_provider or _default_deps_provider()))
 
     @app.get("/health/live", response_model=LiveResponse, tags=["health"])
     async def live() -> LiveResponse:

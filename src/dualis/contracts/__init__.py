@@ -6,6 +6,7 @@ depend on the standard library and Pydantic.
 
 from __future__ import annotations
 
+from dualis.contracts.answer import FinalAnswer
 from dualis.contracts.common import (
     Authority,
     ChunkType,
@@ -86,6 +87,7 @@ __all__ = [
     "Evidence",
     "Fact",
     "FactType",
+    "FinalAnswer",
     "GraderResult",
     "HandbookId",
     "HandbookManifest",
