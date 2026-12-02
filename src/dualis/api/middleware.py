@@ -40,7 +40,7 @@ class TraceMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: CallNext) -> Response:
         trace_id = (
             request.headers.get(TRACE_HEADER)
-            or hashlib.md5(f"{time.time()}{request.url}".encode()).hexdigest()[:16]
+            or hashlib.sha256(f"{time.time()}{request.url}".encode()).hexdigest()[:16]
         )
         request.state.trace_id = trace_id
         response = await call_next(request)

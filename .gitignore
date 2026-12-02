@@ -57,5 +57,9 @@ Thumbs.db
 *.log
 logs/
 
+# Audit exports
+req-audit.txt
+req-prod.txt
+
 # MkDocs
 site/
