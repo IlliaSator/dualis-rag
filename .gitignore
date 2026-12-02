@@ -61,5 +61,8 @@ logs/
 req-audit.txt
 req-prod.txt
 
+# Original task spec (verbatim copy lives in docs/)
+/TECHNICAL_SPECIFICATION.md
+
 # MkDocs
 site/
