@@ -15,6 +15,8 @@ theme:
 
 nav:
   - Home: index.md
+  - Bring your own data: bring-your-own-data.md
+  - Connect the LLM: llm.md
   - Specification: TECHNICAL_SPECIFICATION.md
   - Plan: plan.md
   - Agent Protocol: agent-protocol.md
