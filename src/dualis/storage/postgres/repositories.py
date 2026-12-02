@@ -134,6 +134,14 @@ class PostgresRepository:
         )
         return len(rows)
 
+    async def get_chunks_by_ids(self, tenant_id: str, ids: list[str]) -> dict[str, Chunk]:
+        if not ids:
+            return {}
+        result = await self.session.execute(
+            select(Chunk).where(Chunk.tenant_id == tenant_id, Chunk.id.in_(ids))
+        )
+        return {c.id: c for c in result.scalars()}
+
     async def count_chunks(self, tenant_id: str, handbook_id: str | None = None) -> int:
         stmt = select(func.count()).select_from(Chunk).where(Chunk.tenant_id == tenant_id)
         if handbook_id is not None:

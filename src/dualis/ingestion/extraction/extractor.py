@@ -126,9 +126,16 @@ def _make_fact(
 
 
 def _subject_id(chunk: Chunk, entities: list[Entity]) -> str:
-    for entity in entities:
-        if entity.type is EntityType.equipment:
-            return entity.entity_id
+    for etype in (
+        EntityType.equipment,
+        EntityType.failure_code,
+        EntityType.procedure,
+        EntityType.regulation,
+        EntityType.role,
+    ):
+        for entity in entities:
+            if entity.type is etype:
+                return entity.entity_id
     return chunk.doc_id
 
 

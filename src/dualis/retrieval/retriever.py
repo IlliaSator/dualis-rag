@@ -7,6 +7,7 @@ from typing import Any
 
 from dualis.contracts.evidence import ContextPack, Evidence, RetrievalTrace
 from dualis.contracts.query import QueryAnalysis
+from dualis.graph.linker import GraphLinker
 from dualis.llm.embeddings import EmbeddingPort, sparse_vector
 from dualis.retrieval.context import build_context_pack
 from dualis.retrieval.fusion import apply_source_quota, reciprocal_rank_fusion
@@ -57,12 +58,14 @@ class RetrievalPipeline:
         embedder: EmbeddingPort,
         reranker: MMRReranker,
         tenant_id: str,
+        graph_linker: GraphLinker | None = None,
     ) -> None:
         self.repo = repo
         self.qdrant = qdrant
         self.embedder = embedder
         self.reranker = reranker
         self.tenant_id = tenant_id
+        self.graph_linker = graph_linker
 
     async def retrieve(self, analysis: QueryAnalysis) -> RetrievalResult:
         query = analysis.normalized_query or analysis.original_query
@@ -104,6 +107,11 @@ class RetrievalPipeline:
 
         merged = reciprocal_rank_fusion(per_source)
         trace.fused = len(merged)
+        if self.graph_linker is not None and analysis.needs_graph:
+            fact_evidence = await self.graph_linker.collect(analysis)
+            trace.facts_used = len(fact_evidence)
+            seen: set[str] = {e.evidence_id for e in merged}
+            merged.extend(e for e in fact_evidence if e.evidence_id not in seen)
         merged = apply_source_quota(merged, quota=DEFAULT_QUOTA)
         reranked = self.reranker.rerank(query, merged, top_n=DEFAULT_RERANK_N)
         trace.reranked = len(reranked)

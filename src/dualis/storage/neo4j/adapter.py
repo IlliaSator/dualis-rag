@@ -200,7 +200,8 @@ class Neo4jAdapter:
                         "f.fact_type=$fact_type, f.predicate=$predicate, f.value_text=$value_text, "
                         "f.value_number=$value_number, f.unit=$unit, f.unit_normalized=$unit_normalized, "
                         "f.value_normalized=$value_normalized, f.conditions=$conditions, "
-                        "f.confidence=$confidence, f.active=false, f.ingestion_run_id=$run_id",
+                        "f.confidence=$confidence, f.active=false, f.ingestion_run_id=$run_id, "
+                        "f.source_chunk_id=$source_chunk_id, f.subject_id=$subject_id",
                         id=fact.fact_id,
                         tenant_id=tenant_id,
                         handbook_id=handbook_id,
@@ -214,6 +215,8 @@ class Neo4jAdapter:
                         conditions=fact.conditions,
                         confidence=fact.confidence,
                         run_id=run_id,
+                        source_chunk_id=fact.source_chunk_id,
+                        subject_id=fact.subject_id,
                     )
                     await tx.run(  # type: ignore[attr-defined]
                         "MATCH (f:Fact {id: $fid}) MATCH (c:Chunk {id: $cid}) "
@@ -272,6 +275,62 @@ class Neo4jAdapter:
                 BRIDGE_QUERY,
                 tenant_id=tenant_id,
                 canonical_ids=list(canonical_ids),
+                limit=limit,
+            )
+            return [dict(record) async for record in result]
+
+    async def find_entities(
+        self, tenant_id: str, canonical_ids: Iterable[str], limit: int = 50
+    ) -> list[dict[str, Any]]:
+        async with self._driver.session() as session:
+            result = await session.run(
+                "MATCH (e:Entity {tenant_id: $tenant_id, active: true}) "
+                "WHERE e.canonical_id IN $ids "
+                "RETURN e.id AS id, e.canonical_id AS canonical_id, e.type AS type, e.name AS name "
+                "LIMIT $limit",
+                tenant_id=tenant_id,
+                ids=list(canonical_ids),
+                limit=limit,
+            )
+            return [dict(record) async for record in result]
+
+    async def find_facts(
+        self,
+        tenant_id: str,
+        canonical_ids: Iterable[str],
+        predicate: str | None = None,
+        limit: int = 50,
+    ) -> list[dict[str, Any]]:
+        async with self._driver.session() as session:
+            result = await session.run(
+                "MATCH (e:Entity {tenant_id: $tenant_id, active: true})"
+                "<-[:SUBJECT]-(f:Fact {tenant_id: $tenant_id, active: true}) "
+                "WHERE e.canonical_id IN $ids AND ($predicate IS NULL OR f.predicate = $predicate) "
+                "RETURN f.id AS id, f.fact_type AS fact_type, f.predicate AS predicate, "
+                "f.value_text AS value_text, f.value_number AS value_number, f.unit AS unit, "
+                "f.source_chunk_id AS chunk_id, f.confidence AS confidence, f.handbook_id AS handbook_id "
+                "LIMIT $limit",
+                tenant_id=tenant_id,
+                ids=list(canonical_ids),
+                predicate=predicate,
+                limit=limit,
+            )
+            return [dict(record) async for record in result]
+
+    async def find_paths(
+        self, tenant_id: str, equipment_id: str, limit: int = 5
+    ) -> list[dict[str, Any]]:
+        async with self._driver.session() as session:
+            result = await session.run(
+                "MATCH path = (eq:Entity {tenant_id: $tenant_id, canonical_id: $equipment_id, active: true})"
+                "-[:HAS_FAILURE_CODE]->(fc:Entity {tenant_id: $tenant_id, active: true})"
+                "-[:RESOLVED_BY]->(proc:Entity {tenant_id: $tenant_id, active: true})"
+                "-[:REQUIRES|GOVERNED_BY*1..2]->(req:Entity {tenant_id: $tenant_id, active: true}) "
+                "RETURN [n IN nodes(path) | n.canonical_id] AS nodes, "
+                "[r IN relationships(path) | type(r)] AS rels "
+                "LIMIT $limit",
+                tenant_id=tenant_id,
+                equipment_id=equipment_id,
                 limit=limit,
             )
             return [dict(record) async for record in result]

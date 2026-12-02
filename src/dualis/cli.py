@@ -14,6 +14,7 @@ import typer
 from dualis import __version__
 from dualis.config.settings import get_settings
 from dualis.contracts.common import Locale
+from dualis.graph import GraphLinker
 from dualis.ingestion.manifest import load_manifest
 from dualis.ingestion.pipeline import IngestionPipeline
 from dualis.llm.embeddings import HashingEmbedder
@@ -112,25 +113,30 @@ def search(
     qdrant = QdrantAdapter(settings.qdrant_url)
     embedder = HashingEmbedder()
     reranker = MMRReranker(embedder=embedder)
+    neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
 
     async def _run() -> None:
         try:
             async with sessionmaker() as session:
                 repo = PostgresRepository(session)
-                pipeline = RetrievalPipeline(repo, qdrant, embedder, reranker, settings.tenant_id)
+                graph_linker = GraphLinker(neo4j, repo, settings.tenant_id)
+                pipeline = RetrievalPipeline(
+                    repo, qdrant, embedder, reranker, settings.tenant_id, graph_linker=graph_linker
+                )
                 analysis = QueryAnalyzer().analyze(query, Locale(locale))
                 result = await pipeline.retrieve(analysis)
                 for ev in result.evidence:
                     typer.echo(
-                        f"[{ev.handbook_id}] {ev.doc_id} {'/'.join(ev.section_path)} "
+                        f"[{ev.handbook_id}:{ev.source}] {ev.doc_id} {'/'.join(ev.section_path)} "
                         f"score={ev.score:.3f} :: {ev.text[:120]}"
                     )
                 typer.echo(
                     f"selected={len(result.context.items)} tokens={result.context.token_count} "
-                    f"degraded={result.trace.degraded}"
+                    f"facts={result.trace.facts_used} degraded={result.trace.degraded}"
                 )
         finally:
             await qdrant.close()
+            await neo4j.close()
             await engine.dispose()
 
     asyncio.run(_run())

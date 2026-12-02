@@ -17,6 +17,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from dualis.config.settings import get_settings
+from dualis.graph import GraphLinker
 from dualis.ingestion.manifest import load_manifest
 from dualis.ingestion.pipeline import IngestionPipeline
 from dualis.llm.embeddings import HashingEmbedder
@@ -81,8 +82,14 @@ async def test_search_returns_provenance_from_both_handbooks() -> None:
             )
             await session.commit()
 
+            graph_linker = GraphLinker(neo4j, repo, tenant)
             pipeline = RetrievalPipeline(
-                repo, qdrant, embedder, MMRReranker(embedder=embedder), tenant
+                repo,
+                qdrant,
+                embedder,
+                MMRReranker(embedder=embedder),
+                tenant,
+                graph_linker=graph_linker,
             )
 
             r1 = await pipeline.retrieve(QueryAnalyzer().analyze("maximum temperature N-204"))
@@ -93,14 +100,14 @@ async def test_search_returns_provenance_from_both_handbooks() -> None:
             assert top.content_hash
             assert top.source_uri
 
-            r2 = await pipeline.retrieve(
-                QueryAnalyzer().analyze("vibration inspection permit required")
-            )
+            r2 = await pipeline.retrieve(QueryAnalyzer().analyze("repair F-204 permit required"))
             handbooks = {e.handbook_id for e in r2.evidence}
             assert "equipment" in handbooks
             assert "operations" in handbooks
             assert r2.context.token_count > 0
             assert r2.trace.index_snapshot
+            # Graph/fact evidence is attached for cross-handbook queries.
+            assert r2.trace.facts_used > 0
     finally:
         async with sessionmaker() as session:
             for table in (
