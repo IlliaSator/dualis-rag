@@ -60,4 +60,4 @@ dualis ask 2>/dev/null || curl -s -X POST localhost:8000/query -H 'Content-Type:
 
 ## License
 
-Code Apache-2.0; docs and demo data CC BY 4.0. See [LICENSE](../LICENSE) and [LICENSES.md](../LICENSES.md).
+Code Apache-2.0; docs and demo data CC BY 4.0. See `LICENSE` and `LICENSES.md` in the repository root.
