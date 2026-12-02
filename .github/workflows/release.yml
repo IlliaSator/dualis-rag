@@ -25,7 +25,7 @@ jobs:
             dockerfile: Dockerfile.worker
           - name: web
             context: apps/web
-            dockerfile: Dockerfile
+            dockerfile: apps/web/Dockerfile
     steps:
       - uses: actions/checkout@v4
 
