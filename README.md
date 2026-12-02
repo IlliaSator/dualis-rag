@@ -121,12 +121,12 @@ EMBEDDING_MODEL=BAAI/bge-m3
 RERANKER_MODEL=BAAI/bge-reranker-v2-m3
 ```
 
-Then wire a provider adapter (Phase 2 hardening): implement a `ChatPort`
-(OpenAI-compatible `POST {LLM_BASE_URL}/chat/completions`) and a `BgeM3Embedder`,
-and use them in `src/dualis/orchestrator/factory.py` (replace `HashingEmbedder`;
-call the LLM in the `answer` node; optional LLM query analysis and reranker).
-The LLM never writes to the DB and never generates Cypher; answers are validated
-against real evidence (citations must exist).
+The provider adapter is implemented (`src/dualis/llm/provider.py`,
+`src/dualis/llm/embeddings.py`): set the env above and the system uses the LLM
+for answer synthesis (every `[evidence_id]` marker is verified against real
+evidence; invented ids fall back to the extractive answer) and `bge-m3`
+embeddings. Without `LLM_API_KEY` it runs in the offline deterministic mode.
+The LLM never writes to the DB and never generates Cypher.
 
 ## Bring your own data
 

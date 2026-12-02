@@ -120,12 +120,12 @@ EMBEDDING_MODEL=BAAI/bge-m3
 RERANKER_MODEL=BAAI/bge-reranker-v2-m3
 ```
 
-Затем подключите адаптер провайдера (Phase 2 hardening): реализуйте `ChatPort`
-(OpenAI-совместимый `POST {LLM_BASE_URL}/chat/completions`) и `BgeM3Embedder` и
-используйте их в `src/dualis/orchestrator/factory.py` (заменить `HashingEmbedder`;
-вызвать LLM в узле `answer`; опционально LLM-анализ запроса и reranker).
-LLM не пишет в БД и не генерирует Cypher; ответы валидируются по реальным
-evidence (цитаты обязаны существовать).
+Адаптер провайдера реализован (`src/dualis/llm/provider.py`,
+`src/dualis/llm/embeddings.py`): задайте env выше — система использует LLM для
+синтеза ответа (каждый маркер `[evidence_id]` проверяется по реальным evidence;
+при выдуманных id — откат к экстрактивному ответу) и эмбеддинги `bge-m3`. Без
+`LLM_API_KEY` работает офлайн-детерминированный режим. LLM не пишет в БД и не
+генерирует Cypher.
 
 ## Свои данные
 

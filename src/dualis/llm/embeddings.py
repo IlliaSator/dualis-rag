@@ -10,6 +10,8 @@ from __future__ import annotations
 import hashlib
 from typing import Protocol, runtime_checkable
 
+import httpx
+
 DEFAULT_DIMENSION = 1024
 
 
@@ -40,6 +42,40 @@ class HashingEmbedder:
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._vector(text) for text in texts]
+
+
+class BgeM3Embedder:
+    """OpenAI-compatible embeddings client (e.g. BAAI/bge-m3 served via HTTP)."""
+
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        api_key: str = "",
+        *,
+        timeout: float = 60.0,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.api_key = api_key
+        self.timeout = timeout
+        self.transport = transport
+        self.dimension = DEFAULT_DIMENSION
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        headers: dict[str, str] = {}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
+            resp = client.post(
+                f"{self.base_url}/embeddings",
+                json={"model": self.model, "input": texts},
+                headers=headers,
+            )
+            resp.raise_for_status()
+            data = resp.json()["data"]
+        return [item["embedding"] for item in data]
 
 
 def sparse_vector(text: str) -> tuple[list[int], list[float]]:

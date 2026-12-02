@@ -12,7 +12,8 @@ from dualis.contracts.facts import Fact
 from dualis.contracts.query import QueryAnalysis
 from dualis.crag import CragPipeline
 from dualis.graph import GraphLinker
-from dualis.llm.embeddings import HashingEmbedder
+from dualis.llm.embeddings import BgeM3Embedder, EmbeddingPort, HashingEmbedder
+from dualis.llm.provider import ChatPort, OpenAICompatClient
 from dualis.orchestrator.deps import OrchestratorDeps
 from dualis.retrieval.analysis import QueryAnalyzer
 from dualis.retrieval.rerank import MMRReranker
@@ -46,7 +47,19 @@ async def build_deps(settings: Settings, session: AsyncSession) -> OrchestratorD
     repo = PostgresRepository(session)
     qdrant = QdrantAdapter(settings.qdrant_url)
     neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
-    embedder = HashingEmbedder()
+
+    has_llm = bool(settings.llm_api_key)
+    if has_llm:
+        embedder: EmbeddingPort = BgeM3Embedder(
+            settings.llm_base_url, settings.embedding_model, settings.llm_api_key
+        )
+        chat: ChatPort | None = OpenAICompatClient(
+            settings.llm_base_url, settings.llm_api_key, settings.llm_model
+        )
+    else:
+        embedder = HashingEmbedder()
+        chat = None
+
     retriever = RetrievalPipeline(
         repo,
         qdrant,
@@ -84,4 +97,5 @@ async def build_deps(settings: Settings, session: AsyncSession) -> OrchestratorD
         tenant_id=settings.tenant_id,
         facts_fn=facts_fn,
         repo=repo,
+        chat=chat,
     )

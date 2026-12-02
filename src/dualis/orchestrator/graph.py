@@ -6,6 +6,7 @@ The only conditional branch is after analyze (out-of-scope/meta skip retrieval).
 
 from __future__ import annotations
 
+import re
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -25,7 +26,21 @@ def _route_after_analyze(state: QueryState) -> str:
     return "answer" if analysis.intent in {"out_of_scope", "meta"} else "retrieve"
 
 
-def _build_answer(state: QueryState, deps: OrchestratorDeps) -> tuple[str, list[Citation]]:
+SYSTEM_PROMPT = (
+    "You are DUALIS RAG. Answer the user's question using ONLY the provided evidence. "
+    "Cite every factual claim with the matching [evidence_id] marker. "
+    "Never invent quotes or ids. If the evidence is insufficient, say so."
+)
+
+_MARKER_RE = re.compile(r"\[([0-9a-fA-F-]{8,})\]")
+
+
+def _verify_markers(text: str, valid_ids: set[str]) -> bool:
+    markers = set(_MARKER_RE.findall(text))
+    return bool(markers) and markers.issubset(valid_ids)
+
+
+async def build_answer(state: QueryState, deps: OrchestratorDeps) -> tuple[str, list[Citation]]:
     decision: CragDecision | None = state.get("decision")
     evidence = state.get("evidence", [])
     tokens = state.get("tokens_used", 0)
@@ -40,7 +55,6 @@ def _build_answer(state: QueryState, deps: OrchestratorDeps) -> tuple[str, list[
         return f"Could you clarify {questions}?", []
 
     citations: list[Citation] = []
-    parts: list[str] = []
     for ev in evidence[:5]:
         cid = ev.evidence_id
         citations.append(
@@ -55,7 +69,27 @@ def _build_answer(state: QueryState, deps: OrchestratorDeps) -> tuple[str, list[
                 source_uri=ev.source_uri,
             )
         )
-        parts.append(f"{ev.text} [{cid}]")
+    evidence_ids = {ev.evidence_id for ev in evidence[:5]}
+
+    if deps.chat is not None and evidence:
+        context = "\n\n".join(f"[{ev.evidence_id}] {ev.text}" for ev in evidence[:5])
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": f"Question: {state['query']}\n\nEvidence:\n{context}"},
+        ]
+        try:
+            draft = await deps.chat.complete(messages)
+        except Exception:
+            draft = ""
+        if draft and _verify_markers(draft, evidence_ids):
+            answer = draft
+            if decision.conflict_ids:
+                answer += "\n\nConflict detected between sources: " + ", ".join(
+                    decision.conflict_ids
+                )
+            return answer, citations
+
+    parts = [f"{ev.text} [{ev.evidence_id}]" for ev in evidence[:5]]
     answer = "\n\n".join(parts) if parts else "No supporting evidence was found."
     if decision.conflict_ids:
         answer += "\n\nConflict detected between sources: " + ", ".join(decision.conflict_ids)
@@ -111,7 +145,7 @@ def build_graph(deps: OrchestratorDeps, checkpointer: Any | None = None) -> Any:
         }
 
     async def answer(state: QueryState) -> dict[str, Any]:
-        text, citations = _build_answer(state, deps)
+        text, citations = await build_answer(state, deps)
         return {"answer": text, "citations": citations, "route": "answer"}
 
     async def persist(state: QueryState) -> dict[str, Any]:
