@@ -1,0 +1,30 @@
+{"id": "q01", "question": "What is the maximum temperature for N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q02", "question": "What is the rated flow of pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q03", "question": "What is the tightening torque for N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q04", "question": "What does fault code F-204 mean?", "gold_doc_ids": ["eq-c-001", "eq-m-017"]}
+{"id": "q05", "question": "What is the severity of F-301?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q06", "question": "What does F-410 indicate?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q07", "question": "What is the maximum pressure of compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q08", "question": "What is the oil capacity of K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q09", "question": "What is the rated speed of compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q10", "question": "What is the vibration inspection procedure?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q11", "question": "What is the vibration inspection interval?", "gold_doc_ids": ["ops-p-017", "eq-m-017"]}
+{"id": "q12", "question": "Who approves the vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q13", "question": "What role performs the vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q14", "question": "What permit is required for vibration inspection?", "gold_doc_ids": ["ops-r-012", "ops-p-017"]}
+{"id": "q15", "question": "What are the lockout tagout steps?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q16", "question": "What role performs lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q17", "question": "What PPE is required for seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q18", "question": "Is a permit required for an oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q19", "question": "How do I troubleshoot fault F-204?", "gold_doc_ids": ["eq-c-001", "ops-p-017", "eq-m-017"]}
+{"id": "q20", "question": "What should I do for F-204 and which permits are required?", "gold_doc_ids": ["eq-m-017", "ops-p-017", "ops-r-012"]}
+{"id": "q21", "question": "What is the maintenance interval for the pump?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q22", "question": "Compare the vibration inspection intervals.", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q23", "question": "What is the maximum temperature and the inspection procedure?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q24", "question": "Which PPE is required for vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q25", "question": "What is the rated flow and the maximum pressure?", "gold_doc_ids": ["eq-m-017", "eq-d-012"]}
+{"id": "q26", "question": "What role is required to resolve F-204?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q27", "question": "What is the oil capacity and is a permit needed?", "gold_doc_ids": ["eq-d-012", "ops-r-012"]}
+{"id": "q28", "question": "What are the steps to replace the mechanical seal?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q29", "question": "What is the severity of fault F-204?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q30", "question": "Which permit and PPE are required for vibration inspection?", "gold_doc_ids": ["ops-r-012", "ops-p-017"]}

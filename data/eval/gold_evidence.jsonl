@@ -1,0 +1,30 @@
+{"question_id": "q01", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q02", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q03", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q04", "gold_doc_ids": ["eq-c-001", "eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q05", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q06", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q07", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q08", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q09", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q10", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q11", "gold_doc_ids": ["ops-p-017", "eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q12", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q13", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q14", "gold_doc_ids": ["ops-r-012", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q15", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q16", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q17", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q18", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q19", "gold_doc_ids": ["eq-c-001", "ops-p-017", "eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q20", "gold_doc_ids": ["eq-m-017", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q21", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q22", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q23", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q24", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q25", "gold_doc_ids": ["eq-m-017", "eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q26", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q27", "gold_doc_ids": ["eq-d-012", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q28", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q29", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q30", "gold_doc_ids": ["ops-r-012", "ops-p-017"], "gold_chunk_ids": []}

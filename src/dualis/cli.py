@@ -14,6 +14,8 @@ import typer
 from dualis import __version__
 from dualis.config.settings import get_settings
 from dualis.contracts.common import Locale
+from dualis.evaluation.dataset import load_questions
+from dualis.evaluation.runner import EvalRunner, write_report
 from dualis.graph import GraphLinker
 from dualis.ingestion.manifest import load_manifest
 from dualis.ingestion.pipeline import IngestionPipeline
@@ -134,6 +136,50 @@ def search(
                     f"selected={len(result.context.items)} tokens={result.context.token_count} "
                     f"facts={result.trace.facts_used} degraded={result.trace.degraded}"
                 )
+        finally:
+            await qdrant.close()
+            await neo4j.close()
+            await engine.dispose()
+
+    asyncio.run(_run())
+
+
+@app.command()
+def eval(
+    dataset: Path = typer.Option(Path("data/eval/questions.jsonl"), "--dataset"),
+    out: Path | None = typer.Option(None, "--out", help="Write JSON report to this path"),
+) -> None:
+    """Run the retrieval eval dataset and print Recall/nDCG."""
+    settings = get_settings()
+    engine = make_engine(settings.database_url)
+    sessionmaker = make_sessionmaker(engine)
+    qdrant = QdrantAdapter(settings.qdrant_url)
+    embedder = HashingEmbedder()
+    neo4j = Neo4jAdapter(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
+
+    async def _run() -> None:
+        try:
+            async with sessionmaker() as session:
+                repo = PostgresRepository(session)
+                graph_linker = GraphLinker(neo4j, repo, settings.tenant_id)
+                pipeline = RetrievalPipeline(
+                    repo,
+                    qdrant,
+                    embedder,
+                    MMRReranker(embedder=embedder),
+                    settings.tenant_id,
+                    graph_linker=graph_linker,
+                )
+                runner = EvalRunner(pipeline, QueryAnalyzer())
+                report = await runner.run(load_questions(dataset))
+                typer.echo(
+                    f"total={report.total} recall@20={report.recall_at_20:.3f} "
+                    f"recall@5={report.recall_at_5:.3f} ndcg@10={report.ndcg_at_10:.3f} "
+                    f"degraded={report.degraded}"
+                )
+                if out is not None:
+                    write_report(report, out)
+                    typer.echo(f"report={out}")
         finally:
             await qdrant.close()
             await neo4j.close()
