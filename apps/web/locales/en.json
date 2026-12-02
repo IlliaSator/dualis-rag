@@ -1,0 +1,13 @@
+{
+  "title": "DUALIS RAG",
+  "subtitle": "Two handbooks. One verifiable answer.",
+  "placeholder": "Ask about equipment or operations…",
+  "send": "Send",
+  "thinking": "Thinking…",
+  "citations": "Citations",
+  "conflict": "Sources conflict",
+  "abstain": "I don't have enough verified information to answer that.",
+  "language": "Language",
+  "en": "English",
+  "ru": "Русский"
+}
