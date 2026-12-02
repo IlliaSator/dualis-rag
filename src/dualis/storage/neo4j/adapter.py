@@ -317,6 +317,23 @@ class Neo4jAdapter:
             )
             return [dict(record) async for record in result]
 
+    async def find_facts_by_predicate(
+        self, tenant_id: str, predicate: str, limit: int = 50
+    ) -> list[dict[str, Any]]:
+        async with self._driver.session() as session:
+            result = await session.run(
+                "MATCH (f:Fact {tenant_id: $tenant_id, active: true, predicate: $predicate}) "
+                "RETURN f.id AS id, f.fact_type AS fact_type, f.predicate AS predicate, "
+                "f.value_text AS value_text, f.value_number AS value_number, f.unit AS unit, "
+                "f.source_chunk_id AS chunk_id, f.confidence AS confidence, "
+                "f.handbook_id AS handbook_id, f.subject_id AS subject_id "
+                "LIMIT $limit",
+                tenant_id=tenant_id,
+                predicate=predicate,
+                limit=limit,
+            )
+            return [dict(record) async for record in result]
+
     async def find_paths(
         self, tenant_id: str, equipment_id: str, limit: int = 5
     ) -> list[dict[str, Any]]:
