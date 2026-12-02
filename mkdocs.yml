@@ -1,0 +1,40 @@
+site_name: DUALIS RAG
+site_description: Dual-Source Agentic RAG with verifiable citations
+site_url: https://illiasator.github.io/dualis-rag/
+repo_url: https://github.com/IlliaSator/dualis-rag
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Specification: TECHNICAL_SPECIFICATION.md
+  - Plan: plan.md
+  - Agent Protocol: agent-protocol.md
+  - ADRs:
+      - Overview: adr/README.md
+      - 0001 Tech Stack: adr/0001-tech-stack.md
+      - 0002 Qdrant: adr/0002-qdrant.md
+      - 0003 Neo4j: adr/0003-neo4j.md
+      - 0004 CrewAI: adr/0004-crewai-isolation-fallback.md
+      - 0005 Locale: adr/0005-english-first-locale-policy.md
+  - Runbooks:
+      - Deployment: runbooks/deployment.md
+      - Rollback: runbooks/rollback.md
+      - Incident: runbooks/incident.md
+      - Backup/Restore: runbooks/backup-restore.md
+  - Release: release.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.tabbed
+  - toc:
+      permalink: true
