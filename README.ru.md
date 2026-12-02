@@ -127,6 +127,45 @@ RERANKER_MODEL=BAAI/bge-reranker-v2-m3
 LLM не пишет в БД и не генерирует Cypher; ответы валидируются по реальным
 evidence (цитаты обязаны существовать).
 
+## Свои данные
+
+Демо-корпус (насосы, компрессоры, коды отказов, допуски) **синтетический** — он нужен
+только чтобы показать цитаты, конфликты и межсправочные связи. Замените его своими
+данными:
+
+1. Создайте **манифест** на каждый справочник (YAML):
+   ```yaml
+   handbook:
+     id: equipment            # или operations
+     title: Мой справочник по оборудованию
+     authority: primary
+     owner: Engineering
+     default_acl: [demo-users]
+     language: ru             # en | ru | multi
+     profile: equipment_profile   # или operations_profile
+     source: { type: local, path: data/my/equipment }
+   documents:
+     - doc_id: my-manual-1
+       file: manual.md        # .md | .csv | .pdf (с текстовым слоем)
+       title: Моё руководство
+       doc_type: manual
+       version: "1.0"
+       effective_from: 2025-01-01
+       language: ru
+       authority: primary
+       acl_groups: [demo-users]
+   ```
+2. Положите файлы в каталог и загрузите:
+   ```bash
+   dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
+   ```
+3. Повторите для второго справочника и задавайте вопросы (web/CLI/API).
+
+Повторная загрузка того же манифеста **идемпотентна** (без дублей); новая загрузка
+создаёт новую версию и атомарно переключает алиас (поддерживается откат).
+Форматы: Markdown, CSV, PDF (с текстовым слоем). DOCX/HTML/XLSX — в планах.
+Единицы, таблицы и условия сохраняются; некачественные таблицы попадают в карантин.
+
 ## Архитектура
 
 | Задача | Технология |

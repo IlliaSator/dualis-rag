@@ -128,6 +128,46 @@ call the LLM in the `answer` node; optional LLM query analysis and reranker).
 The LLM never writes to the DB and never generates Cypher; answers are validated
 against real evidence (citations must exist).
 
+## Bring your own data
+
+The demo corpus (pumps, compressors, failure codes, permits) is **synthetic** — it
+exists only to show citations, conflicts and cross-handbook links. Replace it with
+your own data:
+
+1. Create a **manifest** per handbook (YAML):
+   ```yaml
+   handbook:
+     id: equipment            # or operations
+     title: My Equipment Handbook
+     authority: primary
+     owner: Engineering
+     default_acl: [demo-users]
+     language: en             # en | ru | multi
+     profile: equipment_profile   # or operations_profile
+     source: { type: local, path: data/my/equipment }
+   documents:
+     - doc_id: my-manual-1
+       file: manual.md        # .md | .csv | .pdf (text layer)
+       title: My Manual
+       doc_type: manual
+       version: "1.0"
+       effective_from: 2025-01-01
+       language: en
+       authority: primary
+       acl_groups: [demo-users]
+   ```
+2. Put the files in the directory and ingest:
+   ```bash
+   dualis ingest --manifest path/to/manifest.yaml --base-dir path/to/files
+   ```
+3. Repeat for the second handbook, then ask questions (web/CLI/API).
+
+Re-ingesting the same manifest is **idempotent** (no duplicates); a new ingest
+creates a new version and switches the alias atomically (rollback supported).
+Supported formats: Markdown, CSV, PDF (with a text layer). DOCX/HTML/XLSX are
+planned. Units, tables and conditions are preserved; low-quality tables are
+quarantined.
+
 ## Architecture at a glance
 
 | Concern | Technology |
