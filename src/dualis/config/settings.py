@@ -39,6 +39,12 @@ class Settings(BaseSettings):
     enable_web_search: bool = False
     allow_agent_merge: bool = False
 
+    auth_token: str = ""
+    admin_token: str = ""
+    rate_limit_per_minute: int = 60
+    cors_origins: str = "*"
+    idempotency_ttl_seconds: int = 3600
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

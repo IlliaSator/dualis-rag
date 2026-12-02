@@ -10,11 +10,23 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from functools import lru_cache
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from dualis import __version__
+from dualis.api.admin import router as admin_router
+from dualis.api.feedback import router as feedback_router
+from dualis.api.middleware import (
+    IdempotencyMiddleware,
+    RateLimiter,
+    RateLimitMiddleware,
+    TraceMiddleware,
+)
 from dualis.api.query import DepsProvider, create_query_router
+from dualis.config.settings import get_settings
+from dualis.contracts.errors import ProblemDetail
 from dualis.orchestrator.deps import OrchestratorDeps
 
 
@@ -56,12 +68,37 @@ def _default_deps_provider() -> DepsProvider:
 
 
 def create_app(deps_provider: DepsProvider | None = None) -> FastAPI:
+    settings = get_settings()
     app = FastAPI(
         title="DUALIS RAG API",
         version=__version__,
         lifespan=lifespan,
     )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins.split(","),
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.add_middleware(TraceMiddleware)
+    app.add_middleware(RateLimitMiddleware, limiter=RateLimiter(settings.rate_limit_per_minute))
+    app.add_middleware(IdempotencyMiddleware, ttl_seconds=settings.idempotency_ttl_seconds)
+
+    @app.exception_handler(Exception)
+    async def problem_handler(request: Request, exc: Exception) -> JSONResponse:
+        problem = ProblemDetail(
+            title="Internal Server Error",
+            status=500,
+            detail=str(exc),
+            trace_id=getattr(request.state, "trace_id", ""),
+        )
+        return JSONResponse(status_code=500, content=problem.model_dump())
+
     app.include_router(create_query_router(deps_provider or _default_deps_provider()))
+    app.include_router(feedback_router)
+    app.include_router(admin_router)
 
     @app.get("/health/live", response_model=LiveResponse, tags=["health"])
     async def live() -> LiveResponse:
