@@ -13,9 +13,13 @@ import typer
 
 from dualis import __version__
 from dualis.config.settings import get_settings
+from dualis.contracts.common import Locale
 from dualis.ingestion.manifest import load_manifest
 from dualis.ingestion.pipeline import IngestionPipeline
 from dualis.llm.embeddings import HashingEmbedder
+from dualis.retrieval.analysis import QueryAnalyzer
+from dualis.retrieval.rerank import MMRReranker
+from dualis.retrieval.retriever import RetrievalPipeline
 from dualis.storage.neo4j import Neo4jAdapter
 from dualis.storage.postgres import (
     PostgresRepository,
@@ -94,6 +98,42 @@ def reindex(
 ) -> None:
     """Rebuild the index for a handbook from its manifest (new run)."""
     asyncio.run(_ingest(manifest, base_dir, None))
+
+
+@app.command()
+def search(
+    query: str = typer.Option(..., "--query", help="Natural-language query"),
+    locale: str = typer.Option("en", "--locale", help="Response locale (en/ru)"),
+) -> None:
+    """Search the active handbook indices and print ranked evidence."""
+    settings = get_settings()
+    engine = make_engine(settings.database_url)
+    sessionmaker = make_sessionmaker(engine)
+    qdrant = QdrantAdapter(settings.qdrant_url)
+    embedder = HashingEmbedder()
+    reranker = MMRReranker(embedder=embedder)
+
+    async def _run() -> None:
+        try:
+            async with sessionmaker() as session:
+                repo = PostgresRepository(session)
+                pipeline = RetrievalPipeline(repo, qdrant, embedder, reranker, settings.tenant_id)
+                analysis = QueryAnalyzer().analyze(query, Locale(locale))
+                result = await pipeline.retrieve(analysis)
+                for ev in result.evidence:
+                    typer.echo(
+                        f"[{ev.handbook_id}] {ev.doc_id} {'/'.join(ev.section_path)} "
+                        f"score={ev.score:.3f} :: {ev.text[:120]}"
+                    )
+                typer.echo(
+                    f"selected={len(result.context.items)} tokens={result.context.token_count} "
+                    f"degraded={result.trace.degraded}"
+                )
+        finally:
+            await qdrant.close()
+            await engine.dispose()
+
+    asyncio.run(_run())
 
 
 @app.command()

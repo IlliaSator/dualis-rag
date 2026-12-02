@@ -123,3 +123,52 @@ class QdrantAdapter:
     async def delete_collection(self, name: str) -> None:
         if await self.collection_exists(name):
             await self.client.delete_collection(collection_name=name)
+
+    async def search_dense(
+        self,
+        collection: str,
+        vector: list[float],
+        limit: int = 40,
+        tenant_id: str | None = None,
+    ) -> list[tuple[dict[str, Any], float]]:
+        query_filter = None
+        if tenant_id is not None:
+            query_filter = models.Filter(
+                must=[
+                    models.FieldCondition(key="tenant_id", match=models.MatchValue(value=tenant_id))
+                ]
+            )
+        result = await self.client.query_points(
+            collection_name=collection,
+            query=vector,
+            using=DENSE_VECTOR,
+            limit=limit,
+            query_filter=query_filter,
+            with_payload=True,
+        )
+        return [(dict(p.payload or {}), float(p.score)) for p in result.points]
+
+    async def search_sparse(
+        self,
+        collection: str,
+        indices: list[int],
+        values: list[float],
+        limit: int = 40,
+        tenant_id: str | None = None,
+    ) -> list[tuple[dict[str, Any], float]]:
+        query_filter = None
+        if tenant_id is not None:
+            query_filter = models.Filter(
+                must=[
+                    models.FieldCondition(key="tenant_id", match=models.MatchValue(value=tenant_id))
+                ]
+            )
+        result = await self.client.query_points(
+            collection_name=collection,
+            query=models.SparseVector(indices=indices, values=values),
+            using=SPARSE_VECTOR,
+            limit=limit,
+            query_filter=query_filter,
+            with_payload=True,
+        )
+        return [(dict(p.payload or {}), float(p.score)) for p in result.points]
