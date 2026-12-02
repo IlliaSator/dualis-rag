@@ -1,0 +1,6 @@
+- description: >-
+    Investigate the user query across the equipment and operations handbooks using
+    only the read-only search, fact and path tools. Do not write to any system.
+  expected_output: >-
+    JSON object with keys summary (string), findings (list of {claim, evidence_id,
+    handbook_id}), evidence_ids (list of strings) and cost_usd (number).
