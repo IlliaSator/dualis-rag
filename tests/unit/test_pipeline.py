@@ -99,7 +99,7 @@ class FakeNeo4j:
     async def write_graph(self, *args: object, **kwargs: object) -> None:
         pass
 
-    async def activate_run(self, tenant: str, run_id: str) -> None:
+    async def activate_run(self, tenant: str, run_id: str, handbook: str | None = None) -> None:
         self.activated.append(run_id)
 
     async def rollback_run(self, tenant: str, run_id: str) -> None:

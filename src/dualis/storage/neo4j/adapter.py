@@ -233,16 +233,36 @@ class Neo4jAdapter:
 
             await session.execute_write(_tx)
 
-    async def activate_run(self, tenant_id: str, run_id: str) -> None:
+    async def activate_run(
+        self, tenant_id: str, run_id: str, handbook_id: str | None = None
+    ) -> None:
         async with self._driver.session() as session:
 
             async def _tx(tx: object) -> None:
-                await tx.run(  # type: ignore[attr-defined]
-                    "MATCH (n) WHERE n.tenant_id=$tenant_id AND n.ingestion_run_id IS NOT NULL "
-                    "AND n.ingestion_run_id <> $run_id AND n.active=true SET n.active=false",
-                    tenant_id=tenant_id,
-                    run_id=run_id,
-                )
+                if handbook_id is not None:
+                    await tx.run(  # type: ignore[attr-defined]
+                        "MATCH (n) WHERE n.tenant_id=$tenant_id AND n.handbook_id=$handbook_id "
+                        "AND n.ingestion_run_id IS NOT NULL AND n.ingestion_run_id <> $run_id "
+                        "AND n.active=true SET n.active=false",
+                        tenant_id=tenant_id,
+                        handbook_id=handbook_id,
+                        run_id=run_id,
+                    )
+                    await tx.run(  # type: ignore[attr-defined]
+                        "MATCH (c:Chunk {tenant_id: $tenant_id, active: true})"
+                        "-[:FROM_DOCUMENT]->(d:Document {tenant_id: $tenant_id, handbook_id: $handbook_id}) "
+                        "WHERE c.ingestion_run_id <> $run_id SET c.active=false",
+                        tenant_id=tenant_id,
+                        handbook_id=handbook_id,
+                        run_id=run_id,
+                    )
+                else:
+                    await tx.run(  # type: ignore[attr-defined]
+                        "MATCH (n) WHERE n.tenant_id=$tenant_id AND n.ingestion_run_id IS NOT NULL "
+                        "AND n.ingestion_run_id <> $run_id AND n.active=true SET n.active=false",
+                        tenant_id=tenant_id,
+                        run_id=run_id,
+                    )
                 await tx.run(  # type: ignore[attr-defined]
                     "MATCH (n) WHERE n.tenant_id=$tenant_id AND n.ingestion_run_id=$run_id SET n.active=true",
                     tenant_id=tenant_id,

@@ -61,7 +61,21 @@ async def build_deps(settings: Settings, session: AsyncSession) -> OrchestratorD
         if not ids:
             return []
         rows = await neo4j.find_facts(settings.tenant_id, ids)
-        return [_to_fact(r, settings.tenant_id) for r in rows]
+        facts = [_to_fact(r, settings.tenant_id) for r in rows]
+        # For conflict-checking intents, also pull cross-handbook facts by
+        # predicate and re-subject them to the query entity so conflicts surface.
+        if analysis.needs_conflict_check:
+            subject = ids[0]
+            seen = {f.fact_id for f in facts}
+            for predicate in ("maintenance_interval", "max_temp", "max_pressure"):
+                for r in await neo4j.find_facts_by_predicate(settings.tenant_id, predicate):
+                    fact = _to_fact(r, settings.tenant_id)
+                    if fact.fact_id in seen:
+                        continue
+                    fact.subject_id = subject
+                    facts.append(fact)
+                    seen.add(fact.fact_id)
+        return facts
 
     return OrchestratorDeps(
         analyzer=QueryAnalyzer(),

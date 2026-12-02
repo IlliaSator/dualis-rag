@@ -265,7 +265,7 @@ class IngestionPipeline:
         )
         await self.qdrant.set_alias(f"hb_{handbook}_active", collection)
         await self.repo.activate_index(self.tenant_id, handbook, registry_id)
-        await self.neo4j.activate_run(self.tenant_id, run_id)
+        await self.neo4j.activate_run(self.tenant_id, run_id, handbook)
         report.status = "active"
         await self.repo.finish_run(
             run_id,
