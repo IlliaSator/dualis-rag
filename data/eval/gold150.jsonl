@@ -1,0 +1,150 @@
+{"question_id": "q001", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q002", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q003", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q004", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q005", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q006", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q007", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q008", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q009", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q010", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q011", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q012", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q013", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q014", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q015", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q016", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q017", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q018", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q019", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q020", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q021", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q022", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q023", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q024", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q025", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q026", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q027", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q028", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q029", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q030", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q031", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q032", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q033", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q034", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q035", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q036", "gold_doc_ids": ["eq-d-012"], "gold_chunk_ids": []}
+{"question_id": "q037", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q038", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q039", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q040", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q041", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q042", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q043", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q044", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q045", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q046", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q047", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q048", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q049", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q050", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q051", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q052", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q053", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q054", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q055", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q056", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q057", "gold_doc_ids": ["eq-c-001"], "gold_chunk_ids": []}
+{"question_id": "q058", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q059", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q060", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q061", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q062", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q063", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q064", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q065", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q066", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q067", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q068", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q069", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q070", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q071", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q072", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q073", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q074", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q075", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q076", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q077", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q078", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q079", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q080", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q081", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q082", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q083", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q084", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q085", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q086", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q087", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q088", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q089", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q090", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q091", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q092", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q093", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q094", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q095", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q096", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q097", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q098", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q099", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q100", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q101", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q102", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q103", "gold_doc_ids": ["ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q104", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q105", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q106", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q107", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q108", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q109", "gold_doc_ids": ["eq-m-017"], "gold_chunk_ids": []}
+{"question_id": "q110", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q111", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q112", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q113", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q114", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q115", "gold_doc_ids": ["ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q116", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q117", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q118", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q119", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q120", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q121", "gold_doc_ids": ["ops-p-004"], "gold_chunk_ids": []}
+{"question_id": "q122", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q123", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q124", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q125", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q126", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q127", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q128", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q129", "gold_doc_ids": ["eq-m-017", "ops-p-017"], "gold_chunk_ids": []}
+{"question_id": "q130", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q131", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q132", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q133", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q134", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q135", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q136", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q137", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q138", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q139", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q140", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q141", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q142", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q143", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q144", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q145", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q146", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q147", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"], "gold_chunk_ids": []}
+{"question_id": "q148", "gold_doc_ids": [], "gold_chunk_ids": []}
+{"question_id": "q149", "gold_doc_ids": [], "gold_chunk_ids": []}
+{"question_id": "q150", "gold_doc_ids": [], "gold_chunk_ids": []}

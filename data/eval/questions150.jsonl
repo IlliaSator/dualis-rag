@@ -1,0 +1,150 @@
+{"id": "q001", "question": "What is the max_temp of pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q002", "question": "What max_temp does pump N-204 have?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q003", "question": "Tell me the max_temp for pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q004", "question": "What is pump N-204 max_temp?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q005", "question": "Give me the max_temp of pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q006", "question": "What max_temp is specified for pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q007", "question": "What is the rated_flow of pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q008", "question": "What rated_flow does pump N-204 have?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q009", "question": "Tell me the rated_flow for pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q010", "question": "What is pump N-204 rated_flow?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q011", "question": "Give me the rated_flow of pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q012", "question": "What rated_flow is specified for pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q013", "question": "What is the tightening_torque of pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q014", "question": "What tightening_torque does pump N-204 have?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q015", "question": "Tell me the tightening_torque for pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q016", "question": "What is pump N-204 tightening_torque?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q017", "question": "Give me the tightening_torque of pump N-204.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q018", "question": "What tightening_torque is specified for pump N-204?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q019", "question": "What is the max_pressure of compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q020", "question": "What max_pressure does compressor K-12 have?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q021", "question": "Tell me the max_pressure for compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q022", "question": "What is compressor K-12 max_pressure?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q023", "question": "Give me the max_pressure of compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q024", "question": "What max_pressure is specified for compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q025", "question": "What is the oil_capacity of compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q026", "question": "What oil_capacity does compressor K-12 have?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q027", "question": "Tell me the oil_capacity for compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q028", "question": "What is compressor K-12 oil_capacity?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q029", "question": "Give me the oil_capacity of compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q030", "question": "What oil_capacity is specified for compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q031", "question": "What is the rated_speed of compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q032", "question": "What rated_speed does compressor K-12 have?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q033", "question": "Tell me the rated_speed for compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q034", "question": "What is compressor K-12 rated_speed?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q035", "question": "Give me the rated_speed of compressor K-12.", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q036", "question": "What rated_speed is specified for compressor K-12?", "gold_doc_ids": ["eq-d-012"]}
+{"id": "q037", "question": "What does F-204 mean?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q038", "question": "What is fault code F-204?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q039", "question": "Explain F-204.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q040", "question": "What does F-204 indicate?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q041", "question": "How is F-204 resolved?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q042", "question": "What is the meaning of F-204?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q043", "question": "Describe fault F-204.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q044", "question": "What does F-301 mean?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q045", "question": "What is fault code F-301?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q046", "question": "Explain F-301.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q047", "question": "What does F-301 indicate?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q048", "question": "How is F-301 resolved?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q049", "question": "What is the meaning of F-301?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q050", "question": "Describe fault F-301.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q051", "question": "What does F-410 mean?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q052", "question": "What is fault code F-410?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q053", "question": "Explain F-410.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q054", "question": "What does F-410 indicate?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q055", "question": "How is F-410 resolved?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q056", "question": "What is the meaning of F-410?", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q057", "question": "Describe fault F-410.", "gold_doc_ids": ["eq-c-001"]}
+{"id": "q058", "question": "What is the inspection interval for pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q059", "question": "How often should pump N-204 be inspected?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q060", "question": "What is the maintenance interval for pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q061", "question": "How many hours between inspections of pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q062", "question": "What interval applies to pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q063", "question": "How frequently is pump N-204 inspected?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q064", "question": "What is the service interval for pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q065", "question": "How often is maintenance due for pump N-204?", "gold_doc_ids": ["eq-m-017", "eq-m-017", "ops-p-017"]}
+{"id": "q066", "question": "What is the inspection interval for vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q067", "question": "How often should vibration inspection be inspected?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q068", "question": "What is the maintenance interval for vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q069", "question": "How many hours between inspections of vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q070", "question": "What interval applies to vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q071", "question": "How frequently is vibration inspection inspected?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q072", "question": "What is the service interval for vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q073", "question": "How often is maintenance due for vibration inspection?", "gold_doc_ids": ["ops-p-017", "eq-m-017", "ops-p-017"]}
+{"id": "q074", "question": "Which role performs vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q075", "question": "What role is required for vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q076", "question": "Who is authorized to do vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q077", "question": "Which role should carry out vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q078", "question": "What role is needed for vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q079", "question": "Who performs vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q080", "question": "Which role performs lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q081", "question": "What role is required for lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q082", "question": "Who is authorized to do lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q083", "question": "Which role should carry out lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q084", "question": "What role is needed for lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q085", "question": "Who performs lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q086", "question": "What permit is required for vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q087", "question": "Is a permit needed for vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q088", "question": "Which permit applies to vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q089", "question": "Do I need a permit for vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q090", "question": "What permit covers vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q091", "question": "Is a work permit required for vibration inspection?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q092", "question": "What permit is required for oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q093", "question": "Is a permit needed for oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q094", "question": "Which permit applies to oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q095", "question": "Do I need a permit for oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q096", "question": "What permit covers oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q097", "question": "Is a work permit required for oil change?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q098", "question": "What permit is required for seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q099", "question": "Is a permit needed for seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q100", "question": "Which permit applies to seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q101", "question": "Do I need a permit for seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q102", "question": "What permit covers seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q103", "question": "Is a work permit required for seal replacement?", "gold_doc_ids": ["ops-r-012"]}
+{"id": "q104", "question": "What are the steps for seal replacement?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q105", "question": "How do I perform seal replacement?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q106", "question": "What is the procedure for seal replacement?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q107", "question": "Describe seal replacement.", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q108", "question": "What does seal replacement involve?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q109", "question": "What is the process for seal replacement?", "gold_doc_ids": ["eq-m-017"]}
+{"id": "q110", "question": "What are the steps for vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q111", "question": "How do I perform vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q112", "question": "What is the procedure for vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q113", "question": "Describe vibration inspection.", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q114", "question": "What does vibration inspection involve?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q115", "question": "What is the process for vibration inspection?", "gold_doc_ids": ["ops-p-017"]}
+{"id": "q116", "question": "What are the steps for lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q117", "question": "How do I perform lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q118", "question": "What is the procedure for lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q119", "question": "Describe lockout tagout.", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q120", "question": "What does lockout tagout involve?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q121", "question": "What is the process for lockout tagout?", "gold_doc_ids": ["ops-p-004"]}
+{"id": "q122", "question": "Compare the inspection intervals.", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q123", "question": "Do the sources agree on the interval?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q124", "question": "Is there a conflict about maintenance interval?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q125", "question": "Which interval is correct?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q126", "question": "Are the intervals consistent?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q127", "question": "Do the handbooks disagree on the interval?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q128", "question": "What is the discrepancy in inspection interval?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q129", "question": "Should I use 500 or 250 hours?", "gold_doc_ids": ["eq-m-017", "ops-p-017"]}
+{"id": "q130", "question": "What should I do for F-204 and which permits are required?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q131", "question": "How is F-204 resolved and who approves it?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q132", "question": "What procedure and permit apply to F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q133", "question": "Which roles and permits are needed for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q134", "question": "What is the full process for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q135", "question": "What are the steps and permits to fix F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q136", "question": "What does F-204 require in terms of roles and permits?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q137", "question": "Which procedure resolves F-204 and what permit is needed?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q138", "question": "What is the end-to-end handling of F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q139", "question": "Who fixes F-204 and under which permit?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q140", "question": "What roles and procedures cover F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q141", "question": "What permit and role are needed to resolve F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q142", "question": "How do I resolve F-204 safely?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q143", "question": "What is the compliance path for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q144", "question": "Which documents govern F-204 resolution?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q145", "question": "What approvals are required for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q146", "question": "What is the full compliance procedure for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q147", "question": "What is the documented resolution path for F-204?", "gold_doc_ids": ["eq-m-017", "eq-c-001", "ops-p-017", "ops-r-012"]}
+{"id": "q148", "question": "Write a poem about pumps.", "gold_doc_ids": []}
+{"id": "q149", "question": "Tell me a joke.", "gold_doc_ids": []}
+{"id": "q150", "question": "What is the weather?", "gold_doc_ids": []}

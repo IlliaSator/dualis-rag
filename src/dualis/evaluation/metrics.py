@@ -33,3 +33,21 @@ def ndcg_at_k(retrieved: list[str], gold: set[str], k: int) -> float:
     ideal_hits = min(len(gold), k)
     idcg = sum(1.0 / math.log2(index + 2) for index in range(ideal_hits))
     return dcg / idcg if idcg > 0 else 0.0
+
+
+def mrr(retrieved: list[str], gold: set[str]) -> float:
+    """Mean reciprocal rank of the first gold id."""
+    if not gold:
+        return 0.0
+    for index, doc_id in enumerate(_dedupe(retrieved)):
+        if doc_id in gold:
+            return 1.0 / (index + 1)
+    return 0.0
+
+
+def precision_at_k(retrieved: list[str], gold: set[str], k: int) -> float:
+    """Fraction of the top-k that is gold (0 if empty)."""
+    unique = _dedupe(retrieved)[:k]
+    if not unique or not gold:
+        return 0.0
+    return len(set(unique) & gold) / k

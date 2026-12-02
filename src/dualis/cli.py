@@ -174,7 +174,8 @@ def eval(
                 report = await runner.run(load_questions(dataset))
                 typer.echo(
                     f"total={report.total} recall@20={report.recall_at_20:.3f} "
-                    f"recall@5={report.recall_at_5:.3f} ndcg@10={report.ndcg_at_10:.3f} "
+                    f"recall@5={report.recall_at_5:.3f} precision@5={report.precision_at_5:.3f} "
+                    f"ndcg@10={report.ndcg_at_10:.3f} mrr={report.mrr:.3f} "
                     f"degraded={report.degraded}"
                 )
                 if out is not None:
