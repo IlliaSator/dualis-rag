@@ -6,6 +6,14 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 5 (CrewAI deep investigation)
+
+- Nested, read-only CrewAI investigator (lead/equipment/operations/auditor roles).
+- ReadonlyTools (search/fact/path): tenant-scoped, size/time-limited, no writes.
+- Report validation (no invented evidence ids) + cost/iteration/tool budgets.
+- Fallback to the balanced path (`crew_fallback`) on any error/limit/invalid report.
+- CrewAIRunner lazily imports crewai (stack extra); import-linter forbids recursion.
+
 ### Added — Phase 4 (LangGraph orchestrator)
 
 - LangGraph state machine: analyze -> retrieve -> grade (CRAG + bounded refine)

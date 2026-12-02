@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 4 — complete (LangGraph orchestrator); next: Phase 5 (CrewAI deep)
+- **Plan status:** Phase 5 — complete (CrewAI deep); next: Phase 6 (API/UI product)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -142,6 +142,24 @@ live POST /query integration passes.
 > (`PUSH_OK` on `agent/phase-4-orchestrator`). `make verify-fast` green; full
 > `pytest` green. Unit tests: path (out-of-scope skips retrieval), sufficient +
 > citations, resume (checkpointer), stream. Live POST /query returns citations.
+
+## Phase 5 — detailed checklist
+
+- [x] Role agents (lead/equipment/operations/auditor) + tasks (YAML)
+- [x] Read-only, tenant-scoped, size/time-limited tools (search/fact/path)
+- [x] Output validation (Pydantic report; evidence ids from real tool calls)
+- [x] Fallback to balanced path (crew_fallback) on error/limit/invalid/over-budget
+- [x] Limits (max_iter/max_rpm/timeout/max_cost/max_tool_results)
+- [x] No recursion (import-linter: crew must not import orchestrator)
+- [x] Commit + push each step per §2
+
+**Exit:** deep query returns a validated report; fallback on failure; no writes;
+cost within budget.
+
+> **Phase 5 status (2026-12-02):** all deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-5-crew`). `make verify-fast` green; `pytest`
+> green. Unit tests: deep query, error/invalid/over-budget/tool-limit fallbacks.
+> Real CrewAIRunner is gated behind the stack extra (live test skips without it).
 
 ## Dependencies between phases
 
