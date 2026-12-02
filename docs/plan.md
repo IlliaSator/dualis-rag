@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 5 — complete (CrewAI deep); next: Phase 6 (API/UI product)
+- **Plan status:** Phase 6 — substantially complete (API hardening + web UI); next: Phase 7 (Eval/Hardening)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -160,6 +160,26 @@ cost within budget.
 > (`PUSH_OK` on `agent/phase-5-crew`). `make verify-fast` green; `pytest`
 > green. Unit tests: deep query, error/invalid/over-budget/tool-limit fallbacks.
 > Real CrewAIRunner is gated behind the stack extra (live test skips without it).
+
+## Phase 6 — detailed checklist
+
+- [x] API hardening: trace id, rate limit (429), idempotency, Problem+trace, CORS
+- [x] Auth deps + admin guard; /feedback; /admin/stats + /admin/reindex
+- [x] Next.js chat UI: English default + Russian LanguageSwitcher (cookie)
+- [x] Citations (verbatim quotes) + conflict note; i18n catalogs en/ru
+- [x] Playwright E2E (mocked) + a11y (axe) specs
+- [x] web/worker Dockerfiles + compose services
+- [x] Commit + push each step per §2
+- [ ] Full 14 E2E scenarios against a live API (Phase 7 hardening)
+
+**Exit (Phase 6 core):** API hardened; web builds; EN default + RU switch;
+citations + conflict; a11y spec present. Full 14-scenario E2E + a11y pass
+pending live API (Phase 7).
+
+> **Phase 6 status (2026-12-02):** API hardening + Next.js UI committed and
+> pushed (`PUSH_OK` on `agent/phase-6-product`). `pnpm build` succeeds;
+> `make verify-fast` green; `docker compose config` valid. Remaining: run the
+> full 14 E2E scenarios + axe against a live API in Phase 7.
 
 ## Dependencies between phases
 

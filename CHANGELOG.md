@@ -6,6 +6,15 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 6 (API/UI product)
+
+- API hardening: X-Trace-Id, sliding-window rate limit (429), Idempotency-Key
+  cache, Problem+trace handler, CORS, bearer auth + admin guard.
+- /feedback and /admin/stats + /admin/reindex endpoints.
+- Next.js chat UI (App Router, next-intl): English default + Russian switch,
+  citations with verbatim quotes, conflict note, a11y (axe) + Playwright E2E.
+- web/worker Dockerfiles + compose services.
+
 ### Added — Phase 5 (CrewAI deep investigation)
 
 - Nested, read-only CrewAI investigator (lead/equipment/operations/auditor roles).
