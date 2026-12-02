@@ -63,7 +63,7 @@ question -> analyze (intent, entities, language)
 
 ## Quick start
 
-Requirements: Docker + Docker Compose, `uv`, `make` (or run the commands manually).
+Requirements: Docker + Docker Compose (running), `uv`, `make`, Python 3.12, Node 22 + pnpm (or run the commands manually).
 
 ```bash
 make bootstrap   # install uv deps (+ pnpm deps for web)
@@ -127,6 +127,10 @@ for answer synthesis (every `[evidence_id]` marker is verified against real
 evidence; invented ids fall back to the extractive answer) and `bge-m3`
 embeddings. Without `LLM_API_KEY` it runs in the offline deterministic mode.
 The LLM never writes to the DB and never generates Cypher.
+
+> `EMBEDDING_MODEL` must be served by the same OpenAI-compatible endpoint (or set
+> it to a model that endpoint provides, e.g. `text-embedding-3-large`). The
+> reranker (`RERANKER_MODEL`) is reserved; MMR is used by default.
 
 ## Bring your own data
 
@@ -217,6 +221,18 @@ make test          # full test suite
 English is the default for the UI, answers, README and docs. Russian is a fully
 supported locale enabled explicitly via the `LanguageSwitcher` or `locale=ru`.
 Citation quotes always remain in the original source language.
+
+## Limitations & troubleshooting
+
+- **Offline by default** — without `LLM_API_KEY` the system uses a deterministic
+  hashing embedder + rule grader + extractive answers (no real LLM). Set `LLM_*`
+  for real AI (see above).
+- **Reranker reserved** — `RERANKER_MODEL` is config-only; MMR reranks by default.
+- **Docker daemon must be running** — `make up`/`make doctor` fail otherwise
+  (`doctor` reports `degraded`).
+- **Ports** — web `3000`, api `8000`, postgres `5432`, qdrant `6333`, neo4j `7474/7687`.
+- **Formats** — Markdown, CSV, PDF (text layer); DOCX/HTML/XLSX planned.
+- **CrewAI** — real runs are gated behind the `stack` extra; the core path is LangGraph.
 
 ## License
 
