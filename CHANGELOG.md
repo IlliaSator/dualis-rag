@@ -6,6 +6,16 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 2 (retrieval)
+
+- Query analysis (rule-based intent/complexity/source routing, EN/RU detection).
+- Dense + sparse Qdrant search, source-aware RRF fusion, per-source quotas.
+- Cross-encoder-style MMR reranker over an EmbeddingPort (lexical fallback).
+- Graph entity linking and fact evidence with `source_chunk_id` provenance.
+- Token-budgeted context pack and structured retrieval trace.
+- `dualis search` and `dualis eval` CLI commands.
+- Mini-eval dataset (30 questions) with Recall@20/Recall@5/nDCG@10 report.
+
 ### Added — Phase 1 (ingestion)
 
 - Contracts (manifest, document, section, chunk, entity, fact, conflict) and

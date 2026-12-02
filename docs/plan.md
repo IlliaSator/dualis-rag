@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 1 — complete (ingestion); next: Phase 2 (Retrieval)
+- **Plan status:** Phase 2 — complete (retrieval); next: Phase 3 (CRAG)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -84,6 +84,26 @@ without errors; integration tests green.
 > Compose stack: `dualis ingest` both handbooks, `dualis stats` (16 chunks),
 > `make doctor` 7/7, and `pytest tests/integration` (idempotent dual ingest,
 > cross-handbook bridge, rollback) all pass.
+
+## Phase 2 — detailed checklist
+
+- [x] Query analysis (rules) + source routing + Russian detection
+- [x] Dense + sparse search (Qdrant) + RRF fusion + per-source quotas
+- [x] MMR reranker (cross-encoder-style over EmbeddingPort, lexical fallback)
+- [x] Graph entity linking + fact lookup (source_chunk_id provenance) + paths
+- [x] Context pack with token budget
+- [x] Retrieval pipeline + `dualis search` CLI + structured trace
+- [x] Mini-eval: 30 questions, Recall@20 / Recall@5 / nDCG@10 + JSON report
+- [x] Commit + push each step per §2
+
+**Exit:** Recall@20 = 0.900 (gate ≥ 0.80); p95 = 209 ms (≤ 3 s); per-source
+quota prevents collapse (both handbooks present); graph/fact evidence with
+provenance.
+
+> **Phase 2 status (2026-12-02):** all deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-2-retrieval`). `make verify-fast` green; full
+> `pytest` green (incl. retrieval integration). `dualis eval` → Recall@20=0.900,
+> Recall@5=0.900, nDCG@10=0.692; p95 latency 209 ms over 30 queries.
 
 ## Dependencies between phases
 
