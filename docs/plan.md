@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 3 — complete (CRAG); next: Phase 4 (LangGraph orchestrator)
+- **Plan status:** Phase 4 — complete (LangGraph orchestrator); next: Phase 5 (CrewAI deep)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -124,6 +124,24 @@ abstention ≥ 0.9 (measured 1.0); live 500h/250h conflict detected.
 > (`PUSH_OK` on `agent/phase-3-crag`). `make verify-fast` green; full `pytest`
 > green (incl. CRAG live integration). Abstention=1.0 (≥0.9); 4-type conflict
 > fixtures; real demo interval conflict detected and answered with a block.
+
+## Phase 4 — detailed checklist
+
+- [x] QueryState + Budget (token/iteration) + injected OrchestratorDeps
+- [x] Nodes: analyze -> retrieve -> grade (CRAG + bounded refine) -> answer -> persist
+- [x] Conditional edge (out-of-scope/meta skip retrieval)
+- [x] Checkpointer (MemorySaver) + resume
+- [x] SSE streaming (stream_query) + POST /query + GET /query/stream
+- [x] HITL skeleton (clarify action) + FinalAnswer contract + trace
+- [x] Commit + push each step per §2
+
+**Exit:** path/resume/stream tests green; query API returns answer+citations;
+live POST /query integration passes.
+
+> **Phase 4 status (2026-12-02):** all deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-4-orchestrator`). `make verify-fast` green; full
+> `pytest` green. Unit tests: path (out-of-scope skips retrieval), sufficient +
+> citations, resume (checkpointer), stream. Live POST /query returns citations.
 
 ## Dependencies between phases
 

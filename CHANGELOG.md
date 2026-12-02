@@ -6,6 +6,15 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 4 (LangGraph orchestrator)
+
+- LangGraph state machine: analyze -> retrieve -> grade (CRAG + bounded refine)
+  -> answer -> persist, with a conditional edge (out-of-scope/meta skip retrieval).
+- QueryState, token/iteration Budget, injected OrchestratorDeps.
+- Checkpointer (MemorySaver) for resume; per-node SSE streaming.
+- Query API: POST /query (FinalAnswer) and GET /query/stream (SSE); HITL skeleton.
+- LangGraph + LangChain-core promoted to core dependencies.
+
 ### Added — Phase 3 (CRAG)
 
 - Rule-based sufficiency grader (entities, numeric value, procedure step coverage).
