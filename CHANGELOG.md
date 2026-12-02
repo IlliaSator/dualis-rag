@@ -6,6 +6,13 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 7 (Eval/Hardening)
+
+- 150-question eval set (deterministic generator + gold) and MRR/precision@k metrics.
+- Prometheus `/metrics` (query/abstain/conflict/feedback counters) + load test script.
+- CI security job: bandit (strict) + pip-audit (informational).
+- Runbooks (deployment, rollback, incident, backup-restore) + backup/restore scripts.
+
 ### Added — Phase 6 (API/UI product)
 
 - API hardening: X-Trace-Id, sliding-window rate limit (429), Idempotency-Key

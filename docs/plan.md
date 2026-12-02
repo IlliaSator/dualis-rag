@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 6 — substantially complete (API hardening + web UI); next: Phase 7 (Eval/Hardening)
+- **Plan status:** Phase 7 — substantially complete (eval, load, security, runbooks); next: Phase 8 (Release)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -180,6 +180,25 @@ pending live API (Phase 7).
 > pushed (`PUSH_OK` on `agent/phase-6-product`). `pnpm build` succeeds;
 > `make verify-fast` green; `docker compose config` valid. Remaining: run the
 > full 14 E2E scenarios + axe against a live API in Phase 7.
+
+## Phase 7 — detailed checklist
+
+- [x] 150-question eval set (generator + gold) with Recall/Precision/nDCG/MRR
+- [x] Prometheus /metrics (query/abstain/conflict/feedback counters)
+- [x] Load test script (p50/p95/p99)
+- [x] Security scans in CI: bandit (strict) + pip-audit (informational)
+- [x] Runbooks: deployment, rollback, incident, backup-restore
+- [x] Backup/restore scripts (Postgres, Qdrant, Neo4j)
+- [x] Commit + push each step per §2
+- [ ] Full 14 E2E + axe against live API; human acceptance; demo GIF (release)
+
+**Exit (Phase 7 core):** 150-eval Recall@20=0.827; load p95=101ms; bandit clean;
+runbooks + backup present. Full E2E/human acceptance/demo in Phase 8.
+
+> **Phase 7 status (2026-12-02):** eval/load/security/runbooks committed and
+> pushed (`PUSH_OK` on `agent/phase-7-hardening`). 150-eval Recall@20=0.827,
+> nDCG@10=0.647, MRR=0.648; load p95=101ms; bandit 0 high. Remaining: full E2E
+> + human acceptance + demo GIF in Phase 8 (release).
 
 ## Dependencies between phases
 
