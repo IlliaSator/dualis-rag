@@ -1,0 +1,17 @@
+# DUALIS RAG worker image (ingestion/eval tasks).
+FROM python:3.12-slim AS base
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/app/.venv \
+    PATH="/app/.venv/bin:$PATH"
+
+WORKDIR /app
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /bin/
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY src/ ./src/
+ENV PYTHONPATH=/app/src
+
+CMD ["python", "-m", "dualis.worker.main"]
