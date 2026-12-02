@@ -6,6 +6,16 @@ All notable changes to DUALIS RAG are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — Phase 3 (CRAG)
+
+- Rule-based sufficiency grader (entities, numeric value, procedure step coverage).
+- 7-row decision table → answer / refine / reframe / clarify / abstain.
+- Bounded refinement loop with iteration and token budgets.
+- Cross-handbook conflict detection (unit/interval/threshold/version) and
+  explicit precedence resolution (never averages).
+- Abstention + clarification, CRAG metrics (precision, over-refinement, abstention).
+- CragPipeline with structured trace; 4-type conflict fixtures; live integration test.
+
 ### Added — Phase 2 (retrieval)
 
 - Query analysis (rule-based intent/complexity/source routing, EN/RU detection).

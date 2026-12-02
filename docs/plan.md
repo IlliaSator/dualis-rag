@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 2 — complete (retrieval); next: Phase 3 (CRAG)
+- **Plan status:** Phase 3 — complete (CRAG); next: Phase 4 (LangGraph orchestrator)
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -104,6 +104,26 @@ provenance.
 > (`PUSH_OK` on `agent/phase-2-retrieval`). `make verify-fast` green; full
 > `pytest` green (incl. retrieval integration). `dualis eval` → Recall@20=0.900,
 > Recall@5=0.900, nDCG@10=0.692; p95 latency 209 ms over 30 queries.
+
+## Phase 3 — detailed checklist
+
+- [x] Sufficiency grader (rules) + thresholds + required-slot coverage
+- [x] 7-row decision table + 4 actions (answer/refine/reframe/clarify/abstain)
+- [x] Bounded refinement loop + iteration/token budget
+- [x] Conflict detection (unit/interval/threshold/version) + resolution rules
+- [x] Abstention + clarification
+- [x] Conflict fixtures for each type (data/crag/conflicts.jsonl)
+- [x] Metrics: precision, over-refinement, abstention
+- [x] CragPipeline + structured trace
+- [x] Commit + push each step per §2
+
+**Exit:** decision-table tests green; conflict fixtures (4 types) green;
+abstention ≥ 0.9 (measured 1.0); live 500h/250h conflict detected.
+
+> **Phase 3 status (2026-12-02):** all deliverables committed and pushed
+> (`PUSH_OK` on `agent/phase-3-crag`). `make verify-fast` green; full `pytest`
+> green (incl. CRAG live integration). Abstention=1.0 (≥0.9); 4-type conflict
+> fixtures; real demo interval conflict detected and answered with a block.
 
 ## Dependencies between phases
 
