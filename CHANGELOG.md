@@ -4,7 +4,13 @@ All notable changes to DUALIS RAG are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] — 2026-12-02
+
+### Added — Phase 8 (Release)
+
+- GHCR release workflow (api/web/worker images) + GitHub Release on `v*` tags.
+- MkDocs Material docs site + GitHub Pages workflow; README badges.
+- Version bumped to 1.0.0; final report (`docs/final-report.md`).
 
 ### Added — Phase 7 (Eval/Hardening)
 

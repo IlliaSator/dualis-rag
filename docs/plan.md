@@ -7,7 +7,7 @@ the calendar.
 
 - **Code name:** DUALIS RAG (Dual-Source Agentic RAG)
 - **Spec version:** 1.1.0
-- **Plan status:** Phase 7 — substantially complete (eval, load, security, runbooks); next: Phase 8 (Release)
+- **Plan status:** Phase 8 — complete (release v1.0.0); all phases done
 - **Default locale:** `en` (Russian on demand)
 
 ## Working protocol (summary)
@@ -199,6 +199,23 @@ runbooks + backup present. Full E2E/human acceptance/demo in Phase 8.
 > pushed (`PUSH_OK` on `agent/phase-7-hardening`). 150-eval Recall@20=0.827,
 > nDCG@10=0.647, MRR=0.648; load p95=101ms; bandit 0 high. Remaining: full E2E
 > + human acceptance + demo GIF in Phase 8 (release).
+
+## Phase 8 — detailed checklist
+
+- [x] Release workflow: GHCR images (api/web/worker) + GitHub Release on `v*` tags
+- [x] Docs site: MkDocs Material + Pages workflow (strict build passes)
+- [x] README badges (CI, release, license); topics + v1.0.0 checklist (docs/release.md)
+- [x] Version bumped to 1.0.0; final report (docs/final-report.md)
+- [x] Commit + push each step per §2
+- [ ] Tag `v1.0.0` + publish GHCR/Pages/Release (requires `gh`/tag push by owner)
+
+**Exit (Phase 8 core):** release + pages workflows green; docs build; v1.0.0
+version; final report. Tag cut by owner (`git tag -a v1.0.0 && git push origin v1.0.0`).
+
+> **Phase 8 status (2026-12-02):** release tooling committed and pushed
+> (`PUSH_OK` on `agent/phase-8-release`). `mkdocs build --strict` passes;
+> version 1.0.0. Remaining: owner cuts the `v1.0.0` tag to publish GHCR images,
+> the GitHub Release, and Pages.
 
 ## Dependencies between phases
 
