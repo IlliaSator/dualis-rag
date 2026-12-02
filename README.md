@@ -19,6 +19,33 @@ fragment. When the handbooks disagree, the system surfaces the conflict,
 classifies it, and applies an explicit precedence rule (it never averages). When
 evidence is insufficient, it abstains.
 
+## What problem it solves
+
+Most RAG demos do one of three bad things: they **hallucinate**, they **blend
+multiple sources into one answer**, or they **cannot prove** where an answer came
+from. DUALIS RAG is built to avoid all three:
+
+- **Verifiable** — every claim cites an exact source fragment (no invented quotes).
+- **Dual-source** — `equipment` and `operations` stay separate; the answer never
+  silently mixes them.
+- **Conflict-aware** — disagreements are surfaced and resolved by an explicit
+  precedence rule, not averaged.
+- **Honest** — insufficient evidence produces an abstention or a clarifying
+  question instead of a guess.
+
+## Where to use it
+
+- **Industrial / technical support** — equipment manuals + operations procedures
+  (the demo domain: pumps, compressors, maintenance, permits, safety).
+- **Compliance / regulated Q&A** — two rulebooks (e.g. policy + regulation) that
+  must be answered with citations and conflict handling.
+- **Reference architecture** — a working template for a citation-first,
+  multi-source agentic RAG built on LangGraph + CrewAI + CRAG + Qdrant + Neo4j.
+- **Research / education** — study orchestration, nested agents, CRAG and
+  verifiable citations end-to-end.
+
+It is a **demonstration / reference implementation**, not a turnkey SaaS.
+
 ## How it works
 
 ```text
@@ -79,6 +106,27 @@ curl -s localhost:8000/metrics        # Prometheus counters
 # SSE stream:
 curl -N "localhost:8000/query/stream?query=vibration%20inspection"
 ```
+
+## Connect the LLM (brain)
+
+The pipeline runs offline by default (deterministic hashing embedder + rule-based
+grader + extractive answers) so the demo works without keys. To use a real
+"brain", set the provider in `.env` (already read by `config/settings.py`):
+
+```bash
+LLM_BASE_URL=https://api.openai.com/v1   # OpenAI-compatible; Ollama: http://localhost:11434/v1
+LLM_API_KEY=sk-...
+LLM_MODEL=gpt-4o-mini
+EMBEDDING_MODEL=BAAI/bge-m3
+RERANKER_MODEL=BAAI/bge-reranker-v2-m3
+```
+
+Then wire a provider adapter (Phase 2 hardening): implement a `ChatPort`
+(OpenAI-compatible `POST {LLM_BASE_URL}/chat/completions`) and a `BgeM3Embedder`,
+and use them in `src/dualis/orchestrator/factory.py` (replace `HashingEmbedder`;
+call the LLM in the `answer` node; optional LLM query analysis and reranker).
+The LLM never writes to the DB and never generates Cypher; answers are validated
+against real evidence (citations must exist).
 
 ## Architecture at a glance
 
