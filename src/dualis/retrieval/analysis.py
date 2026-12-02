@@ -151,7 +151,9 @@ class QueryAnalyzer:
 
         subquestions = [SubQuestion(id="q1", text=normalized, source_hint=sources)]
         constraints = QueryConstraints(
-            equipment_ids=[e.canonical_id for e in entities if e.type == "equipment" and e.canonical_id]
+            equipment_ids=[
+                e.canonical_id for e in entities if e.type == "equipment" and e.canonical_id
+            ]
         )
 
         return QueryAnalysis(
@@ -188,7 +190,9 @@ class QueryAnalyzer:
             return ["operations", "equipment"]
         return ["equipment", "operations"]
 
-    def _complexity(self, intent: str, entities: list[EntityMention], sources: list[str]) -> Complexity:
+    def _complexity(
+        self, intent: str, entities: list[EntityMention], sources: list[str]
+    ) -> Complexity:
         if intent in {"cross_handbook", "conflict_check"} or len(entities) >= 3:
             return "complex"
         if (
